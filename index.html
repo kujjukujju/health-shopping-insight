@@ -109,6 +109,15 @@ a{color:inherit;text-decoration:none}
 :root[data-theme="dark"] .mode-bar{background:#3a2a0e;color:#ffcf7a}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .mode-bar{background:#3a2a0e;color:#ffcf7a}}
 .mode-bar code{background:rgba(0,0,0,.06);padding:1px 5px;border-radius:4px}
+.chg-tag{display:inline-block;font-size:11px;font-weight:800;padding:1px 7px;border-radius:5px;color:#fff;white-space:nowrap}
+.chg-tag.신규편성{background:#13a36b}.chg-tag.편성취소{background:#e5484d}.chg-tag.시간변경{background:#e58a00}.chg-tag.가격변경{background:#2f6fed}
+.chg-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:8px}
+.chg-item{border:1px solid var(--border);border-radius:10px;padding:10px 12px;cursor:pointer;min-width:0}
+.chg-item:hover{background:var(--surface-2)}
+.chg-item.gone{cursor:default}
+.chg-item .nm{font-size:13px;font-weight:500;margin:4px 0 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chg-item .dt{font-size:12px;color:var(--text-3)}
+.add-pill{display:inline-block;background:#e3f7ee;color:#0b7a4f;font-size:10px;font-weight:800;padding:1px 5px;border-radius:4px}
 .st{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;font-weight:700}
 .st.ok{background:#e3f7ee;color:#0b7a4f}.st.partial{background:#fff3d6;color:#9a6200}.st.error{background:#fde8e8;color:#c62828}.st.none{background:var(--surface-2);color:var(--text-3)}
 .onair-item .ch{font-size:12px;font-weight:700;display:flex;align-items:center;gap:6px}
@@ -271,7 +280,7 @@ footer{max-width:1440px;margin:0 auto;padding:24px;color:var(--text-3);font-size
     <div class="page-head">
       <div>
         <h1>건강식품 편성표</h1>
-        <p>TV홈쇼핑 · T커머스 전 채널의 건강식품 방송 일정을 한눈에 확인하세요.</p>
+        <p>홈쇼핑 7개 · 데이터방송 채널의 건강식품 방송 일정을 한눈에 확인하세요.</p>
       </div>
       <span class="updated" id="updated"></span>
     </div>
@@ -288,8 +297,16 @@ footer{max-width:1440px;margin:0 auto;padding:24px;color:var(--text-3);font-size
     </div>
 
     <div id="onairWrap">
-      <div class="toolbar" style="margin-bottom:8px"><b style="font-size:15px">지금 방송 중 <span class="live-pill">LIVE</span></b></div>
+      <div class="toolbar" style="margin-bottom:8px"><b style="font-size:15px" id="onairTitle">지금 방송 중 <span class="live-pill">LIVE</span></b><span class="legend-now" id="remainInfo"></span></div>
       <div class="onair" id="onair"></div>
+    </div>
+
+    <div class="card" id="chgCard" style="margin-bottom:16px" hidden>
+      <div class="card-h"><h3>최근 편성 변경 <span class="sub" id="chgSub"></span></h3>
+        <div class="seg" id="chgSeg"><button data-t="" class="on">전체</button><button data-t="신규편성">신규</button><button data-t="편성취소">취소</button><button data-t="시간변경">시간</button><button data-t="가격변경">가격</button></div>
+      </div>
+      <div class="card-b"><div class="chg-list" id="chgList"></div>
+        <div style="text-align:center;margin-top:10px"><button class="btn ghost" id="chgMore" hidden>더 보기</button></div></div>
     </div>
 
     <div class="toolbar">
@@ -366,7 +383,7 @@ footer{max-width:1440px;margin:0 auto;padding:24px;color:var(--text-3);font-size
 </main>
 
 <footer>
-  ShopCast Health · 건강식품 홈쇼핑 방송 전문 인사이트 · 편성 정보는 각 홈쇼핑사가 공개한 편성표(자동 수집이 허용된 채널)와 운영자가 입력한 CSV를 기반으로 하며, 실제 방송과 다를 수 있습니다. 상품 정보와 가격은 각 판매처 기준입니다.
+  ShopCast Health · 건강식품 홈쇼핑 방송 전문 인사이트 · 편성 정보는 각 홈쇼핑사가 공개한 편성표(자동 수집이 허용된 채널)와 운영자가 입력한 CSV·엑셀 파일을 기반으로 하며, 실제 방송과 다를 수 있습니다. 상품 정보와 가격은 각 판매처 기준입니다.
 </footer>
 
 <div id="modalRoot"></div>
@@ -383,11 +400,17 @@ const CHANNELS = [
   {id:'ns',  name:'NS홈쇼핑',     short:'NS', color:'#ea580c', type:'TV'},
   {id:'hn',  name:'홈앤쇼핑',     short:'H&', color:'#2563eb', type:'TV'},
   {id:'gy',  name:'공영쇼핑',     short:'공영', color:'#0891b2', type:'TV'},
-  {id:'sk',  name:'SK스토아',     short:'SK', color:'#dc2626', type:'T'},
+  {id:'cjp', name:'CJ온스타일 플러스', short:'CJ+', color:'#9b6af0', type:'T'},
+  {id:'gsm', name:'GS MY SHOP',  short:'GS+', color:'#4cc06f', type:'T'},
+  {id:'hdp', name:'현대홈쇼핑 플러스샵', short:'HD+', color:'#2a9d8f', type:'T'},
+  {id:'lto', name:'롯데OneTV',    short:'LT1', color:'#f0506e', type:'T'},
   {id:'kt',  name:'KT알파쇼핑',   short:'KT', color:'#be185d', type:'T'},
+  {id:'ktp', name:'KT알파쇼핑 TV플러스', short:'KT+', color:'#db2777', type:'T'},
   {id:'ss',  name:'신세계라이브쇼핑', short:'SSG', color:'#b45309', type:'T'},
-  {id:'sn',  name:'쇼핑엔티',     short:'ENT', color:'#4f46e5', type:'T'},
+  {id:'sk',  name:'SK스토아',     short:'SK', color:'#dc2626', type:'T'},
   {id:'ws',  name:'W쇼핑',        short:'W', color:'#65a30d', type:'T'},
+  {id:'sn',  name:'쇼핑엔티',     short:'ENT', color:'#4f46e5', type:'T'},
+  {id:'nsp', name:'NS홈쇼핑 샵플러스', short:'NS+', color:'#f97316', type:'T'},
 ];
 // 건강식품 전용: 세부 카테고리
 const CATS = [
@@ -429,6 +452,7 @@ function healthProb(h){return h>=6&&h<9?.45:h>=9&&h<12?.38:h>=12&&h<18?.2:h>=18&
 const dayCache = {};
 /* 실데이터: data/manifest.json + data/days/YYYY-MM-DD.json (collector가 생성) */
 const LIVE={on:false,manifest:null};
+let CHANGES=[];
 let MET={sales:true,name:'추정 매출',unit:'억원',fmt:n=>eok(n)};
 async function loadLive(){
   try{
@@ -439,8 +463,10 @@ async function loadLive(){
     m.days.forEach((d,i)=>{dayCache[d]=(days[i].items||[]).filter(it=>chMap[it.ch]&&catMap[it.cat]).map(it=>{const dur=it.end-it.start;
       return {...it,date:it.day,dur,brand:it.brand||'',isNew:!!it.isNew,rerun:!!it.rerun,v:m.hasSales?(it.sales||0):dur/60}})});
     LIVE.on=true;LIVE.manifest=m;
+    try{const c=await fetch('data/changes.json',{cache:'no-store'});if(c.ok)CHANGES=((await c.json()).items||[]).filter(x=>chMap[x.ch])}catch(e){}
     // 데이터가 있거나 자동 수집 중인 채널만 표시
     const active=new Set((m.sources||[]).filter(x=>x.method==='auto'||x.healthCount>0).map(x=>x.ch));
+    CHANGES.forEach(x=>active.add(x.ch));
     Object.values(dayCache).forEach(l=>l.forEach(b=>active.add(b.ch)));
     for(let i=CHANNELS.length-1;i>=0;i--)if(!active.has(CHANNELS[i].id))CHANNELS.splice(i,1);
   }catch(e){LIVE.on=false}
@@ -528,7 +554,7 @@ function renderFilters(){
   const cf=$('#chFilter');
   const allOn=state.chs.size===CHANNELS.length;
   cf.innerHTML=`<button class="chip ${allOn?'on':''}" data-ch="all">전체</button>
-    <button class="chip" data-ch="TV">TV홈쇼핑</button><button class="chip" data-ch="T">T커머스</button>`+
+    <button class="chip" data-ch="TV">TV홈쇼핑</button><button class="chip" data-ch="T">데이터방송</button>`+
     CHANNELS.map(c=>`<button class="chip ${!allOn&&state.chs.has(c.id)?'on':''}" data-ch="${c.id}"><span class="dot" style="background:${c.color}"></span>${c.name}</button>`).join('');
   cf.onclick=e=>{
     const b=e.target.closest('[data-ch]');if(!b)return;const v=b.dataset.ch;
@@ -549,14 +575,38 @@ function renderFilters(){
 function renderOnAir(){
   const wrap=$('#onairWrap');
   if(!isTodaySel()){wrap.classList.add('hidden');return}
-  const nm=nowMin(), data=getDay(fmtKey(TODAY)).filter(b=>b.start<=nm&&b.end>nm&&matches(b));
-  if(!data.length){wrap.classList.add('hidden');return}
+  const nm=nowMin(), all=getDay(fmtKey(TODAY)).filter(matches);
+  const live=all.filter(b=>b.start<=nm&&b.end>nm), next=all.filter(b=>b.start>nm).sort((a,b)=>a.start-b.start);
+  const remain=all.filter(b=>b.end>nm).length;
+  if(!live.length&&!next.length){wrap.classList.add('hidden');return}
   wrap.classList.remove('hidden');
-  $('#onair').innerHTML=data.map(b=>{const c=chMap[b.ch],k=catMap[b.cat],pct=Math.round((nm-b.start)/b.dur*100);
+  $('#onairTitle').innerHTML=live.length?'지금 방송 중 <span class="live-pill">LIVE</span>':'다음 방송';
+  $('#remainInfo').textContent=`오늘 남은 건강식품 방송 ${remain}건`;
+  const show=live.length?live:next.slice(0,4);
+  $('#onair').innerHTML=show.map(b=>{const c=chMap[b.ch],isLive=b.start<=nm,pct=Math.round((nm-b.start)/b.dur*100),left=b.end-nm,until=b.start-nm;
     return `<div class="card onair-item" data-id="${b.id}">${thumb(b)}<div style="min-width:0;flex:1">
-      <div class="ch"><span class="dot" style="width:8px;height:8px;border-radius:50%;background:${c.color}"></span>${c.name}<span style="color:var(--text-3);font-weight:400">${hm(b.start)}~${hm(b.end)}</span></div>
+      <div class="ch"><span class="dot" style="width:8px;height:8px;border-radius:50%;background:${c.color}"></span>${c.name}<span style="color:var(--text-3);font-weight:400">${hm(b.start)}~${hm(b.end)} · ${isLive?left+'분 남음':until>=60?Math.floor(until/60)+'시간 '+(until%60)+'분 후':until+'분 후'}</span></div>
       <div class="t">${esc(b.title)}</div><div class="p">${b.discount?`<span class="disc">${b.discount}%</span> `:''}${won(b.price)}</div>
-      <div class="prog"><i style="width:${pct}%"></i></div></div></div>`}).join('');
+      ${isLive?`<div class="prog"><i style="width:${pct}%"></i></div>`:''}</div></div>`}).join('');
+}
+
+/* 최근 편성 변경 (수집기가 감지: 신규편성/편성취소/시간변경/가격변경) */
+const chgState={t:'',n:12};
+function recentAdds(){const t=Date.now()-24*3600e3;return new Set(CHANGES.filter(c=>c.type==='신규편성'&&Date.parse(c.ts)>=t).map(c=>c.id))}
+function renderChanges(){
+  const card=$('#chgCard');
+  if(!LIVE.on){card.hidden=true;return}
+  card.hidden=false;
+  const since=Date.now()-3*864e5;
+  const list=CHANGES.filter(c=>Date.parse(c.ts)>=since&&state.chs.has(c.ch)&&(!chgState.t||c.type===chgState.t));
+  const cnt=t=>CHANGES.filter(c=>Date.parse(c.ts)>=since&&c.type===t).length;
+  $('#chgSub').textContent=`최근 3일 · 신규 ${cnt('신규편성')} · 취소 ${cnt('편성취소')} · 시간 ${cnt('시간변경')} · 가격 ${cnt('가격변경')}`;
+  const ts=x=>{const d=new Date(x);return `${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`};
+  $('#chgList').innerHTML=list.length?list.slice(0,chgState.n).map(c=>{const gone=c.type==='편성취소'||!findById(c.id);
+    return `<div class="chg-item ${gone?'gone':''}" ${gone?'':`data-id="${esc(c.id)}"`}><div><span class="chg-tag ${esc(c.type)}">${esc(c.type)}</span> <span class="dt">${ts(c.ts)} 감지 · ${esc(String(c.day).slice(5).replace('-','/'))} ${esc(chMap[c.ch].name)}</span></div>
+      <div class="nm" title="${esc(c.title)}">${esc(c.title)}</div><div class="dt">${esc(c.detail)}</div></div>`}).join('')
+    :'<div class="empty" style="padding:24px 0;grid-column:1/-1">최근 3일간 감지된 편성 변경이 없습니다. 변경은 수집 이력이 쌓인 뒤 두 번째 수집부터 감지됩니다.</div>';
+  const more=$('#chgMore');more.hidden=list.length<=chgState.n;
 }
 const PX=1.7; // px per minute
 function renderTimeline(){
@@ -575,7 +625,7 @@ function renderTimeline(){
       const live=today&&b.start<=nm&&b.end>nm, past=today&&b.end<=nm;
       const h=b.dur*PX-4, k=catMap[b.cat];
       html+=`<div class="prog-item ${live?'live':''} ${past?'past':''} ${ok?'':'dim'}" style="--c:${c.color};top:${(b.start-360)*PX+2}px;height:${h}px" data-id="${b.id}">
-        <div class="tm">${hm(b.start)}-${hm(b.end)} ${live?'<span class="live-pill">LIVE</span>':''}${b.isNew?'<span class="new-pill">NEW</span>':''}</div>
+        <div class="tm">${hm(b.start)}-${hm(b.end)} ${live?'<span class="live-pill">LIVE</span>':''}${b.isNew?'<span class="new-pill">NEW</span>':''}${ADDS.has(b.id)?'<span class="add-pill">추가</span>':''}</div>
         <div class="nm">${esc(b.title)}</div>
         ${h>62?`<div class="pr">${b.discount?`<span class="disc">${b.discount}%</span> `:''}${won(b.price)}</div>`:''}
         ${h>86?`<span class="ct">${k.icon} ${k.name}</span>`:''}
@@ -605,19 +655,21 @@ function renderList(){
     <td>${hm(b.start)} ~ ${hm(b.end)} ${live?'<span class="live-pill">LIVE</span>':''}</td>
     <td><span class="ch-tag"><i style="background:${c.color}"></i>${c.name}</span></td>
     <td>${ct.icon} ${ct.name}</td>
-    <td><div class="prd">${thumb(b)}<div>${esc(b.title)} ${b.isNew?'<span class="new-pill">NEW</span>':''}<div style="font-size:12px;color:var(--text-3)">${esc(b.brand||b.program||'')}${b.rerun?' · 재방송':''}</div></div></div></td>
+    <td><div class="prd">${thumb(b)}<div>${esc(b.title)} ${b.isNew?'<span class="new-pill">NEW</span>':''}${ADDS.has(b.id)?' <span class="add-pill">편성 추가</span>':''}<div style="font-size:12px;color:var(--text-3)">${esc(b.brand||b.program||'')}${b.rerun?' · 재방송':''}</div></div></div></td>
     <td class="num"><b>${won(b.price)}</b>${b.discount?`<div class="strike">${won(b.orig)}</div>`:''}</td>
     <td class="num">${b.discount?`<span class="disc">${b.discount}%</span>`:'-'}</td>
     <td class="num">${MET.fmt(b.v)}</td></tr>`}).join('')+`</tbody></table>`;
 }
+let ADDS=new Set();
 function renderSchedule(){
+  ADDS=recentAdds();
   renderDates();renderFilters();renderOnAir();
   $('#timeline').classList.toggle('hidden',state.view!=='timeline');$('#timeline').dataset.scrolled='';
   $('#list').classList.toggle('hidden',state.view!=='list');
   state.view==='timeline'?renderTimeline():renderList();
   if(LIVE.on){const u=new Date(LIVE.manifest.updatedAt);$('#updated').textContent=`최종 수집 ${fmtKey(u)} ${String(u.getHours()).padStart(2,'0')}:${String(u.getMinutes()).padStart(2,'0')}`}
   else $('#updated').textContent='샘플 데이터';
-  renderSources();
+  renderSources();renderChanges();
 }
 
 function renderSources(){
@@ -625,9 +677,10 @@ function renderSources(){
   const S=LIVE.manifest.sources||[], card=$('#srcCard');card.hidden=false;
   const label={ok:'정상',partial:'일부 실패',error:'실패',none:'데이터 없음'};
   const t=d=>{if(!d)return '-';const x=new Date(d);return `${x.getMonth()+1}/${x.getDate()} ${String(x.getHours()).padStart(2,'0')}:${String(x.getMinutes()).padStart(2,'0')}`};
-  $('#srcSub').textContent=`자동 ${S.filter(x=>x.method==='auto').length}개 채널 · CSV ${S.filter(x=>x.method==='csv'&&x.healthCount).length}개 채널`;
+  $('#srcSub').textContent=`자동 ${S.filter(x=>x.method==='auto').length}개 채널 · 파일 입력 ${S.filter(x=>x.method!=='auto'&&x.healthCount).length}개 채널`;
+  const W=LIVE.manifest.importWarnings||[];
   $('#srcTable').innerHTML=`<table><thead><tr><th>채널</th><th>수집 방식</th><th>상태</th><th>최근 성공</th><th class="num">건강식품 방송</th></tr></thead><tbody>`+
-    S.map(x=>`<tr style="cursor:default"><td>${esc(x.name)}</td><td>${x.method==='auto'?'자동 (공개 편성표)':'CSV 입력'}</td><td><span class="st ${esc(x.status)}">${label[x.status]||esc(x.status)}</span></td><td>${t(x.lastSuccess||(x.healthCount?x.lastRun:null))}</td><td class="num">${x.healthCount||0}</td></tr>`).join('')+`</tbody></table>`;
+    S.filter(x=>x.method==='auto'||x.healthCount).concat(S.filter(x=>x.method!=='auto'&&!x.healthCount)).map(x=>`<tr style="cursor:default"><td>${esc(x.name)}</td><td>${x.method==='auto'?'자동 (공개 편성표)':'파일 입력 (CSV·엑셀)'}</td><td><span class="st ${esc(x.status)}">${label[x.status]||esc(x.status)}</span></td><td>${t(x.lastSuccess||(x.healthCount?x.lastRun:null))}</td><td class="num">${x.healthCount||0}</td></tr>`).join('')+`</tbody></table>`+(W.length?`<details style="margin-top:12px"><summary style="cursor:pointer;color:var(--up);font-weight:700">파일 입력 경고 ${W.length}건</summary><ul class="notes">${W.map(w=>`<li>${esc(w)}</li>`).join('')}</ul></details>`:'');
 }
 
 /* ======================================================================
@@ -827,6 +880,8 @@ function setTab(t){
 }
 $('#gnb').onclick=e=>{const b=e.target.closest('[data-tab]');if(b)setTab(b.dataset.tab)};
 $$('.date-nav').forEach(b=>b.onclick=()=>{state.weekStart=addDays(state.weekStart,+b.dataset.shift);state.date=addDays(state.date,+b.dataset.shift);renderSchedule()});
+$('#chgSeg').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;chgState.t=b.dataset.t;chgState.n=12;$$('#chgSeg button').forEach(x=>x.classList.toggle('on',x===b));renderChanges()};
+$('#chgMore').onclick=()=>{chgState.n+=24;renderChanges()};
 $('#viewSeg').onclick=e=>{const b=e.target.closest('[data-view]');if(!b)return;state.view=b.dataset.view;$$('#viewSeg button').forEach(x=>x.classList.toggle('on',x===b));renderSchedule()};
 $('#periodSeg').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;state.period=+b.dataset.p;$$('#periodSeg button').forEach(x=>x.classList.toggle('on',x===b));renderStats()};
 $('#heatSeg').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;state.heat=b.dataset.m;$$('#heatSeg button').forEach(x=>x.classList.toggle('on',x===b));renderHeat(collect(range(7)))};
@@ -851,8 +906,13 @@ loadLive().then(()=>{
   $$('[data-met]').forEach(el=>el.textContent=MET.name);
   const bar=$('#modeBar');
   if(!LIVE.on){bar.hidden=false;bar.innerHTML='수집된 데이터(<code>data/manifest.json</code>)를 찾지 못해 <b>샘플 데이터</b>를 표시하고 있습니다. 수치와 브랜드는 실제가 아닙니다.'}
-  else if(!LIVE.manifest.hasSales){bar.hidden=false;bar.innerHTML='공개 편성표에는 매출 정보가 없어 <b>방송 시간</b>을 기준으로 통계를 보여줍니다. 매출 데이터를 연동하면 자동으로 추정 매출 기준으로 바뀝니다.'}
+  const ageH=LIVE.on?(Date.now()-Date.parse(LIVE.manifest.updatedAt))/3600e3:0;
+  if(LIVE.on&&ageH>6){bar.hidden=false;bar.innerHTML=`⚠ 마지막 수집 후 <b>${Math.floor(ageH)}시간</b>째 업데이트가 없습니다. GitHub Actions의 수집 실행 상태를 확인하세요.`}
+  else if(LIVE.on&&!LIVE.manifest.hasSales){bar.hidden=false;bar.innerHTML='공개 편성표에는 매출 정보가 없어 <b>방송 시간</b>을 기준으로 통계를 보여줍니다. 매출 데이터를 연동하면 자동으로 추정 매출 기준으로 바뀝니다.'}
   setTab(['stats','insight'].includes(location.hash.slice(1))?location.hash.slice(1):'schedule');
+  // 새 수집 결과가 올라오면 자동으로 다시 불러오기 (10분마다 확인)
+  if(LIVE.on)setInterval(async()=>{try{const r=await fetch('data/manifest.json',{cache:'no-store'});const m=await r.json();
+    if(m.updatedAt!==LIVE.manifest.updatedAt&&!$('#modalRoot').innerHTML)location.reload()}catch(e){}},600000);
 });
 </script>
 </body>
