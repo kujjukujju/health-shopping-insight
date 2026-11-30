@@ -1,115 +1,193 @@
 {
-  "updatedAt": "2026-11-30T05:15:21.395Z",
-  "timezone": "Asia/Seoul",
-  "days": [
-    "2026-11-28",
-    "2026-11-29",
-    "2026-11-30",
-    "2026-12-01",
-    "2026-12-03",
-    "2026-12-04",
-    "2026-12-05",
-    "2026-12-06"
-  ],
-  "hasSales": false,
-  "sources": [
-    {
-      "ch": "gy",
-      "name": "공영쇼핑",
-      "method": "auto",
-      "status": "ok",
-      "lastRun": "2026-11-30T05:15:21.388Z",
-      "lastSuccess": "2026-11-30T05:15:21.388Z",
-      "healthCount": 14,
-      "errors": []
-    },
-    {
-      "ch": "gs",
-      "name": "GS샵",
-      "method": "csv",
-      "status": "none",
-      "healthCount": 0,
-      "lastRun": "2026-11-30T05:15:21.389Z"
-    },
-    {
-      "ch": "cj",
-      "name": "CJ온스타일",
-      "method": "csv",
-      "status": "none",
-      "healthCount": 0,
-      "lastRun": "2026-11-30T05:15:21.389Z"
-    },
-    {
-      "ch": "hd",
-      "name": "현대홈쇼핑",
-      "method": "csv",
-      "status": "none",
-      "healthCount": 0,
-      "lastRun": "2026-11-30T05:15:21.389Z"
-    },
-    {
-      "ch": "lt",
-      "name": "롯데홈쇼핑",
-      "method": "csv",
-      "status": "none",
-      "healthCount": 0,
-      "lastRun": "2026-11-30T05:15:21.389Z"
-    },
-    {
-      "ch": "ns",
-      "name": "NS홈쇼핑",
-      "method": "csv",
-      "status": "none",
-      "healthCount": 0,
-      "lastRun": "2026-11-30T05:15:21.389Z"
-    },
-    {
-      "ch": "hn",
-      "name": "홈앤쇼핑",
-      "method": "csv",
-      "status": "none",
-      "healthCount": 0,
-      "lastRun": "2026-11-30T05:15:21.389Z"
-    },
-    {
-      "ch": "sk",
-      "name": "SK스토아",
-      "method": "csv",
-      "status": "none",
-      "healthCount": 0,
-      "lastRun": "2026-11-30T05:15:21.389Z"
-    },
-    {
-      "ch": "kt",
-      "name": "KT알파쇼핑",
-      "method": "csv",
-      "status": "none",
-      "healthCount": 0,
-      "lastRun": "2026-11-30T05:15:21.389Z"
-    },
-    {
-      "ch": "ss",
-      "name": "신세계라이브쇼핑",
-      "method": "csv",
-      "status": "none",
-      "healthCount": 0,
-      "lastRun": "2026-11-30T05:15:21.389Z"
-    },
-    {
-      "ch": "sn",
-      "name": "쇼핑엔티",
-      "method": "csv",
-      "status": "none",
-      "healthCount": 0,
-      "lastRun": "2026-11-30T05:15:21.389Z"
-    },
-    {
-      "ch": "ws",
-      "name": "W쇼핑",
-      "method": "csv",
-      "status": "none",
-      "healthCount": 0,
-      "lastRun": "2026-11-30T05:15:21.389Z"
-    }
-  ]
+ "updatedAt": "2026-11-30T05:36:17.204Z",
+ "timezone": "Asia/Seoul",
+ "days": [
+  "2026-11-28",
+  "2026-11-29",
+  "2026-11-30",
+  "2026-12-01",
+  "2026-12-03",
+  "2026-12-04",
+  "2026-12-05",
+  "2026-12-06"
+ ],
+ "hasSales": false,
+ "sources": [
+  {
+   "ch": "gy",
+   "name": "공영쇼핑",
+   "method": "auto",
+   "status": "ok",
+   "lastRun": "2026-11-30T05:36:17.204Z",
+   "lastSuccess": "2026-11-30T05:36:17.204Z",
+   "healthCount": 14,
+   "errors": []
+  },
+  {
+   "ch": "gs",
+   "name": "GS샵",
+   "method": "import",
+   "status": "none",
+   "healthCount": 0,
+   "lastRun": "2026-11-30T05:36:17.204Z",
+   "lastSuccess": null
+  },
+  {
+   "ch": "cj",
+   "name": "CJ온스타일",
+   "method": "import",
+   "status": "none",
+   "healthCount": 0,
+   "lastRun": "2026-11-30T05:36:17.204Z",
+   "lastSuccess": null
+  },
+  {
+   "ch": "hd",
+   "name": "현대홈쇼핑",
+   "method": "import",
+   "status": "none",
+   "healthCount": 0,
+   "lastRun": "2026-11-30T05:36:17.204Z",
+   "lastSuccess": null
+  },
+  {
+   "ch": "lt",
+   "name": "롯데홈쇼핑",
+   "method": "import",
+   "status": "none",
+   "healthCount": 0,
+   "lastRun": "2026-11-30T05:36:17.204Z",
+   "lastSuccess": null
+  },
+  {
+   "ch": "ns",
+   "name": "NS홈쇼핑",
+   "method": "import",
+   "status": "none",
+   "healthCount": 0,
+   "lastRun": "2026-11-30T05:36:17.204Z",
+   "lastSuccess": null
+  },
+  {
+   "ch": "hn",
+   "name": "홈앤쇼핑",
+   "method": "import",
+   "status": "none",
+   "healthCount": 0,
+   "lastRun": "2026-11-30T05:36:17.204Z",
+   "lastSuccess": null
+  },
+  {
+   "ch": "cjp",
+   "name": "CJ온스타일 플러스",
+   "method": "import",
+   "status": "none",
+   "healthCount": 0,
+   "lastRun": "2026-11-30T05:36:17.204Z",
+   "lastSuccess": null
+  },
+  {
+   "ch": "gsm",
+   "name": "GS MY SHOP",
+   "method": "import",
+   "status": "none",
+   "healthCount": 0,
+   "lastRun": "2026-11-30T05:36:17.204Z",
+   "lastSuccess": null
+  },
+  {
+   "ch": "hdp",
+   "name": "현대홈쇼핑 플러스샵",
+   "method": "import",
+   "status": "none",
+   "healthCount": 0,
+   "lastRun": "2026-11-30T05:36:17.204Z",
+   "lastSuccess": null
+  },
+  {
+   "ch": "lto",
+   "name": "롯데OneTV",
+   "method": "import",
+   "status": "none",
+   "healthCount": 0,
+   "lastRun": "2026-11-30T05:36:17.204Z",
+   "lastSuccess": null
+  },
+  {
+   "ch": "kt",
+   "name": "KT알파쇼핑",
+   "method": "import",
+   "status": "none",
+   "healthCount": 0,
+   "lastRun": "2026-11-30T05:36:17.204Z",
+   "lastSuccess": null
+  },
+  {
+   "ch": "ktp",
+   "name": "KT알파쇼핑 TV플러스",
+   "method": "import",
+   "status": "none",
+   "healthCount": 0,
+   "lastRun": "2026-11-30T05:36:17.204Z",
+   "lastSuccess": null
+  },
+  {
+   "ch": "ss",
+   "name": "신세계라이브쇼핑",
+   "method": "import",
+   "status": "none",
+   "healthCount": 0,
+   "lastRun": "2026-11-30T05:36:17.204Z",
+   "lastSuccess": null
+  },
+  {
+   "ch": "sk",
+   "name": "SK스토아",
+   "method": "import",
+   "status": "none",
+   "healthCount": 0,
+   "lastRun": "2026-11-30T05:36:17.204Z",
+   "lastSuccess": null
+  },
+  {
+   "ch": "ws",
+   "name": "W쇼핑",
+   "method": "import",
+   "status": "none",
+   "healthCount": 0,
+   "lastRun": "2026-11-30T05:36:17.204Z",
+   "lastSuccess": null
+  },
+  {
+   "ch": "sn",
+   "name": "쇼핑엔티",
+   "method": "import",
+   "status": "none",
+   "healthCount": 0,
+   "lastRun": "2026-11-30T05:36:17.204Z",
+   "lastSuccess": null
+  },
+  {
+   "ch": "nsp",
+   "name": "NS홈쇼핑 샵플러스",
+   "method": "import",
+   "status": "none",
+   "healthCount": 0,
+   "lastRun": "2026-11-30T05:36:17.204Z",
+   "lastSuccess": null
+  }
+ ],
+ "importWarnings": [],
+ "known": [
+  "auto-gy|gy|2026-11-28",
+  "auto-gy|gy|2026-11-29",
+  "auto-gy|gy|2026-11-30",
+  "auto-gy|gy|2026-12-01",
+  "auto-gy|gy|2026-12-02",
+  "auto-gy|gy|2026-12-03",
+  "auto-gy|gy|2026-12-04",
+  "auto-gy|gy|2026-12-05",
+  "auto-gy|gy|2026-12-06",
+  "auto-gy|gy|2026-12-07"
+ ]
 }
