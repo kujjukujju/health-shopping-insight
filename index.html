@@ -1,0 +1,859 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>건강식품 방송 인사이트</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root{
+  --bg:#f5f6f8; --surface:#ffffff; --surface-2:#f0f2f5; --border:#e3e6eb;
+  --text:#191c21; --text-2:#5b6370; --text-3:#8b93a0;
+  --brand:#5b4bff; --brand-weak:#ecebff; --brand-text:#4335e6;
+  --up:#e5484d; --down:#2f6fed; --live:#ff3b30; --ok:#13a36b;
+  --shadow:0 1px 2px rgba(16,24,40,.04),0 2px 8px rgba(16,24,40,.05);
+  --radius:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f1115; --surface:#171a20; --surface-2:#1f232b; --border:#2a2f39;
+    --text:#eef0f4; --text-2:#aab1bd; --text-3:#767e8c;
+    --brand:#7c70ff; --brand-weak:#26224d; --brand-text:#a59cff;
+    --shadow:0 1px 2px rgba(0,0,0,.3);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f1115; --surface:#171a20; --surface-2:#1f232b; --border:#2a2f39;
+  --text:#eef0f4; --text-2:#aab1bd; --text-3:#767e8c;
+  --brand:#7c70ff; --brand-weak:#26224d; --brand-text:#a59cff;
+  --shadow:0 1px 2px rgba(0,0,0,.3);
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--text);font-family:"Noto Sans KR",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+
+/* ---------- Header ---------- */
+.gnb{position:sticky;top:0;z-index:50;background:var(--surface);border-bottom:1px solid var(--border)}
+.gnb-inner{max-width:1440px;margin:0 auto;height:60px;padding:0 24px;display:flex;align-items:center;gap:28px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:18px;letter-spacing:-.3px;white-space:nowrap}
+.logo-mark{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,var(--brand),#ff6aa2);display:grid;place-items:center;color:#fff;font-size:14px}
+.gnb-nav{display:flex;gap:4px;height:100%}
+.gnb-nav button{background:none;border:0;padding:0 14px;height:100%;font-weight:500;color:var(--text-2);border-bottom:2px solid transparent}
+.gnb-nav button.on{color:var(--text);font-weight:700;border-bottom-color:var(--brand)}
+.gnb-right{margin-left:auto;display:flex;align-items:center;gap:10px}
+.search{display:flex;align-items:center;gap:6px;background:var(--surface-2);border-radius:10px;padding:0 12px;height:38px;width:280px}
+.search input{border:0;background:none;outline:none;width:100%}
+.icon-btn{width:38px;height:38px;border-radius:10px;border:1px solid var(--border);background:var(--surface);display:grid;place-items:center}
+
+/* ---------- Layout ---------- */
+.wrap{max-width:1440px;margin:0 auto;padding:24px}
+.page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:18px;flex-wrap:wrap}
+.page-head h1{margin:0;font-size:24px;font-weight:800;letter-spacing:-.5px}
+.page-head p{margin:4px 0 0;color:var(--text-2)}
+.updated{color:var(--text-3);font-size:12px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow)}
+.card-h{display:flex;align-items:center;justify-content:space-between;padding:16px 18px 0;gap:10px}
+.card-h h3{margin:0;font-size:15px;font-weight:700}
+.card-h .sub{color:var(--text-3);font-size:12px}
+.card-b{padding:14px 18px 18px}
+.hidden{display:none!important}
+
+/* ---------- Date strip ---------- */
+.datebar{display:flex;align-items:center;gap:8px;padding:12px;margin-bottom:12px}
+.date-nav{width:34px;height:34px;border-radius:9px;border:1px solid var(--border);background:var(--surface);flex:none}
+.dates{display:flex;gap:6px;overflow-x:auto;flex:1;scrollbar-width:none}
+.dates::-webkit-scrollbar{display:none}
+.date{flex:1 0 64px;border:0;background:none;border-radius:10px;padding:6px 0;display:flex;flex-direction:column;align-items:center;gap:1px;color:var(--text-2)}
+.date .dw{font-size:11px}
+.date .dd{font-size:16px;font-weight:700;color:var(--text)}
+.date.sun .dw,.date.sun .dd{color:var(--up)}
+.date.sat .dw,.date.sat .dd{color:var(--down)}
+.date.on{background:var(--brand);color:#fff}
+.date.on .dw,.date.on .dd{color:#fff}
+.date .today{font-size:10px;font-weight:700;color:var(--brand-text)}
+.date.on .today{color:#fff}
+
+/* ---------- Filters ---------- */
+.filters{padding:14px 16px;margin-bottom:16px;display:flex;flex-direction:column;gap:10px}
+.frow{display:flex;align-items:flex-start;gap:12px}
+.flabel{flex:none;width:56px;color:var(--text-3);font-size:12px;font-weight:700;padding-top:7px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--border);background:var(--surface);border-radius:999px;padding:5px 12px;font-size:13px;display:inline-flex;align-items:center;gap:6px;color:var(--text-2)}
+.chip .dot{width:8px;height:8px;border-radius:50%}
+.chip.on{border-color:var(--brand);background:var(--brand-weak);color:var(--brand-text);font-weight:700}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.seg{display:inline-flex;background:var(--surface-2);border-radius:10px;padding:3px}
+.seg button{border:0;background:none;padding:6px 14px;border-radius:8px;font-weight:500;color:var(--text-2);font-size:13px}
+.seg button.on{background:var(--surface);color:var(--text);font-weight:700;box-shadow:var(--shadow)}
+.legend-now{display:flex;align-items:center;gap:14px;color:var(--text-2);font-size:12px}
+.live-pill{display:inline-flex;align-items:center;gap:4px;background:var(--live);color:#fff;font-size:10px;font-weight:800;padding:1px 6px;border-radius:4px;letter-spacing:.3px}
+.live-pill::before{content:"";width:5px;height:5px;border-radius:50%;background:#fff;animation:blink 1.2s infinite}
+@keyframes blink{50%{opacity:.2}}
+.new-pill{display:inline-block;background:#fff1e6;color:#e06a00;font-size:10px;font-weight:800;padding:1px 5px;border-radius:4px}
+:root[data-theme="dark"] .new-pill{background:#3a2412}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .new-pill{background:#3a2412}}
+
+/* ---------- Now on air strip ---------- */
+.onair{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(230px,1fr);gap:10px;overflow-x:auto;padding-bottom:4px;margin-bottom:16px}
+.onair-item{padding:12px;display:flex;gap:10px;align-items:flex-start;cursor:pointer;transition:transform .12s}
+.onair-item:hover{transform:translateY(-2px)}
+.thumb{flex:none;width:52px;height:52px;border-radius:10px;display:grid;place-items:center;font-size:24px;background:var(--surface-2);overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.mode-bar{max-width:1440px;margin:12px auto 0;padding:10px 16px;border-radius:12px;background:#fff7e6;color:#8a5300;font-size:13px}
+:root[data-theme="dark"] .mode-bar{background:#3a2a0e;color:#ffcf7a}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .mode-bar{background:#3a2a0e;color:#ffcf7a}}
+.mode-bar code{background:rgba(0,0,0,.06);padding:1px 5px;border-radius:4px}
+.st{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;font-weight:700}
+.st.ok{background:#e3f7ee;color:#0b7a4f}.st.partial{background:#fff3d6;color:#9a6200}.st.error{background:#fde8e8;color:#c62828}.st.none{background:var(--surface-2);color:var(--text-3)}
+.onair-item .ch{font-size:12px;font-weight:700;display:flex;align-items:center;gap:6px}
+.onair-item .t{font-size:13px;font-weight:500;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:2px 0}
+.onair-item .p{font-size:13px;font-weight:800}
+.prog{height:3px;background:var(--surface-2);border-radius:2px;margin-top:6px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--live)}
+
+/* ---------- Timeline ---------- */
+.tl{overflow:auto;max-height:calc(100vh - 160px);position:relative;border-radius:var(--radius)}
+.tl-grid{display:grid;position:relative;min-width:max-content}
+.tl-head{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:center;gap:6px;height:46px;font-weight:700;font-size:13px;border-right:1px solid var(--border)}
+.tl-head .logo-c{width:22px;height:22px;border-radius:6px;color:#fff;font-size:10px;font-weight:800;display:grid;place-items:center}
+.tl-corner{position:sticky;left:0;top:0;z-index:7;background:var(--surface);border-bottom:1px solid var(--border);border-right:1px solid var(--border)}
+.tl-times{position:sticky;left:0;z-index:4;background:var(--surface);border-right:1px solid var(--border)}
+.tl-times div{position:absolute;left:0;right:0;text-align:center;font-size:11px;color:var(--text-3);transform:translateY(-7px)}
+.tl-col{position:relative;border-right:1px solid var(--border);background-image:linear-gradient(var(--border) 1px,transparent 1px);background-size:100% var(--hour)}
+.prog-item{position:absolute;left:4px;right:4px;border-radius:8px;padding:6px 8px;overflow:hidden;cursor:pointer;background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--c);font-size:12px;transition:box-shadow .12s, transform .12s}
+.prog-item:hover{box-shadow:0 6px 16px rgba(0,0,0,.12);z-index:3;transform:scale(1.02)}
+.prog-item .tm{color:var(--text-3);font-size:11px;display:flex;align-items:center;gap:4px}
+.prog-item .nm{font-weight:500;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:1px}
+.prog-item .pr{font-weight:800;margin-top:2px}
+.prog-item .ct{display:inline-block;font-size:10px;padding:0 5px;border-radius:4px;background:var(--surface-2);color:var(--text-2);margin-top:3px}
+.prog-item.live{background:color-mix(in srgb,var(--live) 7%,var(--surface));border-color:color-mix(in srgb,var(--live) 40%,var(--border));border-left-color:var(--live)}
+.prog-item.past{opacity:.6}
+.prog-item.dim{opacity:.15;pointer-events:none}
+.now-line{position:absolute;left:0;right:0;height:0;border-top:2px solid var(--live);z-index:6;pointer-events:none}
+.now-line span{position:absolute;left:4px;top:-10px;background:var(--live);color:#fff;font-size:10px;font-weight:700;padding:1px 5px;border-radius:4px}
+
+/* ---------- Table ---------- */
+.tbl-wrap{overflow:auto}
+table{width:100%;border-collapse:collapse}
+th,td{padding:11px 12px;text-align:left;border-bottom:1px solid var(--border);white-space:nowrap}
+th{font-size:12px;color:var(--text-3);font-weight:700;background:var(--surface);position:sticky;top:0;cursor:pointer;user-select:none}
+th.num,td.num{text-align:right}
+tbody tr{cursor:pointer}
+tbody tr:hover{background:var(--surface-2)}
+td .prd{display:flex;align-items:center;gap:10px;white-space:normal;min-width:260px}
+td .prd .thumb{width:38px;height:38px;font-size:18px;border-radius:8px}
+.ch-tag{display:inline-flex;align-items:center;gap:6px;font-weight:500}
+.ch-tag i{width:8px;height:8px;border-radius:50%}
+.disc{color:var(--up);font-weight:700}
+.strike{color:var(--text-3);text-decoration:line-through;font-size:12px}
+.star{border:0;background:none;font-size:16px;color:var(--text-3);padding:0}
+.star.on{color:#f5b301}
+
+/* ---------- Stats ---------- */
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:16px}
+.kpi{padding:16px 18px}
+.kpi .l{color:var(--text-2);font-size:13px;display:flex;align-items:center;gap:6px}
+.kpi .v{font-size:26px;font-weight:800;letter-spacing:-.5px;margin-top:6px}
+.kpi .v small{font-size:14px;font-weight:500;color:var(--text-2);margin-left:2px}
+.kpi .d{font-size:12px;margin-top:2px;color:var(--text-3)}
+.up{color:var(--up)} .down{color:var(--down)}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.grid-3{display:grid;grid-template-columns:2fr 1fr;gap:16px;margin-bottom:16px}
+.chart-box{position:relative;height:280px}
+.rank{list-style:none;margin:0;padding:0}
+.rank li{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--border);cursor:pointer}
+.rank li:last-child{border-bottom:0}
+.rank .no{width:22px;font-weight:800;color:var(--brand-text);text-align:center}
+.rank .info{flex:1;min-width:0}
+.rank .info b{display:block;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rank .info span{font-size:12px;color:var(--text-3)}
+.rank .val{font-weight:800;text-align:right;white-space:nowrap}
+.bar-row{display:grid;grid-template-columns:120px 1fr 120px;align-items:center;gap:10px;padding:6px 0;font-size:13px}
+.bar-row .track{height:10px;background:var(--surface-2);border-radius:5px;overflow:hidden}
+.bar-row .track i{display:block;height:100%;border-radius:5px}
+.bar-row .n{text-align:right;font-weight:700}
+
+/* ---------- Insight ---------- */
+.ins-hero{padding:22px 24px;margin-bottom:16px;background:linear-gradient(120deg,var(--brand) 0%,#8a5bff 55%,#ff6aa2 100%);color:#fff;border:0}
+.ins-hero h2{margin:0 0 6px;font-size:20px;font-weight:800}
+.ins-hero p{margin:0;opacity:.92}
+.ins-hero .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+.ins-hero .tags span{background:rgba(255,255,255,.18);padding:4px 10px;border-radius:999px;font-size:12px;font-weight:500}
+.ins-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.ins-card{padding:16px 18px}
+.ins-card .ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:18px;background:var(--brand-weak);margin-bottom:10px}
+.ins-card h4{margin:0 0 4px;font-size:13px;color:var(--text-2);font-weight:500}
+.ins-card .big{font-size:18px;font-weight:800;letter-spacing:-.3px}
+.ins-card p{margin:6px 0 0;font-size:12px;color:var(--text-3)}
+.heat{display:grid;gap:2px;font-size:11px;min-width:760px}
+.heat .hc{height:26px;border-radius:4px;display:grid;place-items:center;color:transparent;cursor:default}
+.heat .hc:hover{outline:2px solid var(--text);color:var(--text);font-weight:700}
+.heat .hl{color:var(--text-2);display:flex;align-items:center;font-weight:500;white-space:nowrap;padding-right:6px}
+.heat .hh{color:var(--text-3);text-align:center}
+.clash{display:flex;flex-direction:column;gap:10px}
+.clash-item{border:1px solid var(--border);border-radius:12px;padding:12px}
+.clash-item .h{display:flex;justify-content:space-between;font-size:12px;color:var(--text-3);margin-bottom:8px}
+.clash-item .h b{color:var(--text)}
+.vs{display:flex;flex-wrap:wrap;gap:6px}
+.vs span{font-size:12px;padding:4px 8px;border-radius:8px;background:var(--surface-2)}
+.notes{margin:0;padding-left:18px;color:var(--text-2)}
+.notes li{margin:6px 0}
+.notes b{color:var(--text)}
+
+/* ---------- Modal ---------- */
+.modal-bg{position:fixed;inset:0;background:rgba(10,12,16,.5);z-index:100;display:flex;align-items:center;justify-content:center;padding:16px}
+.modal{width:min(620px,100%);max-height:90vh;overflow:auto;padding:0}
+.modal-top{display:flex;gap:16px;padding:22px;border-bottom:1px solid var(--border)}
+.modal-top .thumb{width:96px;height:96px;font-size:44px;border-radius:16px}
+.modal-top h2{margin:4px 0 6px;font-size:18px;line-height:1.35}
+.modal .meta{display:flex;flex-wrap:wrap;gap:6px;font-size:12px;color:var(--text-2)}
+.modal .meta span{background:var(--surface-2);padding:2px 8px;border-radius:6px}
+.modal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border)}
+.modal-grid div{background:var(--surface);padding:14px 18px}
+.modal-grid .l{font-size:12px;color:var(--text-3)}
+.modal-grid .v{font-size:17px;font-weight:800;margin-top:2px}
+.modal-sec{padding:18px 22px}
+.modal-sec h4{margin:0 0 10px;font-size:14px}
+.close{margin-left:auto;align-self:flex-start;border:0;background:none;font-size:22px;color:var(--text-3)}
+.btn{border:0;background:var(--brand);color:#fff;border-radius:10px;padding:10px 16px;font-weight:700}
+.btn.ghost{background:var(--surface-2);color:var(--text)}
+
+footer{max-width:1440px;margin:0 auto;padding:24px;color:var(--text-3);font-size:12px;border-top:1px solid var(--border)}
+.empty{padding:60px 0;text-align:center;color:var(--text-3)}
+
+@media (max-width:1100px){
+  .kpis{grid-template-columns:repeat(3,1fr)}
+  .ins-cards{grid-template-columns:repeat(2,1fr)}
+  .grid-2,.grid-3{grid-template-columns:1fr}
+  .search{width:200px}
+}
+@media (max-width:720px){
+  .gnb-inner{padding:0 16px;gap:12px;height:auto;flex-wrap:wrap;padding-top:10px}
+  .gnb-nav{order:3;width:100%;overflow-x:auto;height:44px}
+  .gnb-nav button{white-space:nowrap}
+  .search{display:none}
+  .wrap{padding:16px}
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .ins-cards{grid-template-columns:1fr}
+  .frow{flex-direction:column;gap:6px}
+  .flabel{padding-top:0}
+  .modal-grid{grid-template-columns:repeat(2,1fr)}
+  .page-head h1{font-size:20px}
+}
+</style>
+</head>
+<body>
+<header class="gnb">
+  <div class="gnb-inner">
+    <a class="logo" href="#"><span class="logo-mark">▶</span>ShopCast Health</a>
+    <nav class="gnb-nav" id="gnb">
+      <button data-tab="schedule" class="on">방송 일정</button>
+      <button data-tab="stats">방송 통계</button>
+      <button data-tab="insight">종합 인사이트</button>
+    </nav>
+    <div class="gnb-right">
+      <label class="search">🔍<input id="q" placeholder="건강식품 상품명, 브랜드 검색"></label>
+      <button class="icon-btn" id="themeBtn" title="테마 전환">🌓</button>
+    </div>
+  </div>
+</header>
+
+<div class="mode-bar" id="modeBar" hidden></div>
+<main class="wrap">
+  <!-- ================= SCHEDULE ================= -->
+  <section id="tab-schedule">
+    <div class="page-head">
+      <div>
+        <h1>건강식품 편성표</h1>
+        <p>TV홈쇼핑 · T커머스 전 채널의 건강식품 방송 일정을 한눈에 확인하세요.</p>
+      </div>
+      <span class="updated" id="updated"></span>
+    </div>
+
+    <div class="card datebar">
+      <button class="date-nav" data-shift="-7">‹</button>
+      <div class="dates" id="dates"></div>
+      <button class="date-nav" data-shift="7">›</button>
+    </div>
+
+    <div class="card filters">
+      <div class="frow"><span class="flabel">채널</span><div class="chips" id="chFilter"></div></div>
+      <div class="frow"><span class="flabel">세부 분류</span><div class="chips" id="catFilter"></div></div>
+    </div>
+
+    <div id="onairWrap">
+      <div class="toolbar" style="margin-bottom:8px"><b style="font-size:15px">지금 방송 중 <span class="live-pill">LIVE</span></b></div>
+      <div class="onair" id="onair"></div>
+    </div>
+
+    <div class="toolbar">
+      <div class="seg" id="viewSeg">
+        <button data-view="timeline" class="on">타임라인</button>
+        <button data-view="list">리스트</button>
+      </div>
+      <div class="legend-now"><span id="countInfo"></span></div>
+    </div>
+
+    <div class="card tl" id="timeline"></div>
+    <div class="card tbl-wrap hidden" id="list"></div>
+    <div class="card" id="srcCard" style="margin-top:16px" hidden>
+      <div class="card-h"><h3>데이터 수집 현황</h3><span class="sub" id="srcSub"></span></div>
+      <div class="card-b tbl-wrap" id="srcTable"></div>
+    </div>
+  </section>
+
+  <!-- ================= STATS ================= -->
+  <section id="tab-stats" class="hidden">
+    <div class="page-head">
+      <div>
+        <h1>방송 통계</h1>
+        <p>건강식품 방송의 기간별 편성 규모, 채널·세부 분류 비중, 시간대 분포를 확인하세요.</p>
+      </div>
+      <div class="seg" id="periodSeg">
+        <button data-p="1">오늘</button>
+        <button data-p="7" class="on">최근 7일</button>
+        <button data-p="30">최근 30일</button>
+      </div>
+    </div>
+    <div class="kpis" id="kpis"></div>
+    <div class="grid-3">
+      <div class="card"><div class="card-h"><h3>일별 방송 추이</h3><span class="sub">방송 수 · <span data-met>추정 매출</span></span></div><div class="card-b"><div class="chart-box"><canvas id="cTrend"></canvas></div></div></div>
+      <div class="card"><div class="card-h"><h3>세부 분류 비중</h3><span class="sub">방송 수 기준</span></div><div class="card-b"><div class="chart-box"><canvas id="cCat"></canvas></div></div></div>
+    </div>
+    <div class="grid-2">
+      <div class="card"><div class="card-h"><h3>채널별 방송 수 / <span data-met>추정 매출</span></h3></div><div class="card-b" id="chBars"></div></div>
+      <div class="card"><div class="card-h"><h3>시간대별 편성 분포</h3><span class="sub">시작 시각 기준</span></div><div class="card-b"><div class="chart-box"><canvas id="cHour"></canvas></div></div></div>
+    </div>
+    <div class="grid-2">
+      <div class="card"><div class="card-h"><h3><span data-met>추정 매출</span> TOP 10 상품</h3></div><div class="card-b"><ul class="rank" id="topProducts"></ul></div></div>
+      <div class="card"><div class="card-h"><h3>최다 방송 브랜드 TOP 10</h3></div><div class="card-b"><ul class="rank" id="topBrands"></ul></div></div>
+    </div>
+    <div class="card"><div class="card-h"><h3>가격대별 분포</h3><span class="sub">판매가 기준</span></div><div class="card-b"><div class="chart-box" style="height:240px"><canvas id="cPrice"></canvas></div></div></div>
+  </section>
+
+  <!-- ================= INSIGHT ================= -->
+  <section id="tab-insight" class="hidden">
+    <div class="page-head">
+      <div>
+        <h1>종합 인사이트</h1>
+        <p>최근 7일 건강식품 편성 데이터를 바탕으로 자동 분석한 핵심 인사이트입니다.</p>
+      </div>
+    </div>
+    <div class="card ins-hero" id="insHero"></div>
+    <div class="ins-cards" id="insCards"></div>
+    <div class="card" style="margin-bottom:16px">
+      <div class="card-h"><h3>채널 × 시간대 히트맵</h3>
+        <div class="seg" id="heatSeg"><button data-m="count" class="on">방송 수</button><button data-m="sales" data-met>추정 매출</button></div>
+      </div>
+      <div class="card-b" style="overflow-x:auto"><div class="heat" id="heat"></div></div>
+    </div>
+    <div class="grid-2">
+      <div class="card"><div class="card-h"><h3>세부 분류 트렌드</h3><span class="sub">일별 방송 수</span></div><div class="card-b"><div class="chart-box"><canvas id="cCatTrend"></canvas></div></div></div>
+      <div class="card"><div class="card-h"><h3>채널별 평균 할인율 · 평균 판매가</h3></div><div class="card-b"><div class="chart-box"><canvas id="cChDisc"></canvas></div></div></div>
+    </div>
+    <div class="grid-2">
+      <div class="card"><div class="card-h"><h3>프라임타임 동시간대 경쟁</h3><span class="sub">오늘 20~23시 · 같은 시간대 건강식품 동시 편성</span></div><div class="card-b"><div class="clash" id="clash"></div></div></div>
+      <div class="card"><div class="card-h"><h3>주목할 신규 론칭 상품</h3><span class="sub">최근 7일 첫 방송</span></div><div class="card-b"><ul class="rank" id="newItems"></ul></div></div>
+    </div>
+    <div class="card"><div class="card-h"><h3>MD 코멘트</h3><span class="sub">데이터 기반 자동 요약</span></div><div class="card-b"><ul class="notes" id="notes"></ul></div></div>
+  </section>
+</main>
+
+<footer>
+  ShopCast Health · 건강식품 홈쇼핑 방송 전문 인사이트 · 편성 정보는 각 홈쇼핑사가 공개한 편성표(자동 수집이 허용된 채널)와 운영자가 입력한 CSV를 기반으로 하며, 실제 방송과 다를 수 있습니다. 상품 정보와 가격은 각 판매처 기준입니다.
+</footer>
+
+<div id="modalRoot"></div>
+
+<script>
+/* ======================================================================
+   DATA — 샘플 데이터 생성기 (실데이터 연동 시 getDay(dateKey)만 교체)
+   ====================================================================== */
+const CHANNELS = [
+  {id:'gs',  name:'GS샵',        short:'GS', color:'#1aa34a', type:'TV'},
+  {id:'cj',  name:'CJ온스타일',   short:'CJ', color:'#7b3fe4', type:'TV'},
+  {id:'hd',  name:'현대홈쇼핑',   short:'HD', color:'#0f766e', type:'TV'},
+  {id:'lt',  name:'롯데홈쇼핑',   short:'LT', color:'#e11d48', type:'TV'},
+  {id:'ns',  name:'NS홈쇼핑',     short:'NS', color:'#ea580c', type:'TV'},
+  {id:'hn',  name:'홈앤쇼핑',     short:'H&', color:'#2563eb', type:'TV'},
+  {id:'gy',  name:'공영쇼핑',     short:'공영', color:'#0891b2', type:'TV'},
+  {id:'sk',  name:'SK스토아',     short:'SK', color:'#dc2626', type:'T'},
+  {id:'kt',  name:'KT알파쇼핑',   short:'KT', color:'#be185d', type:'T'},
+  {id:'ss',  name:'신세계라이브쇼핑', short:'SSG', color:'#b45309', type:'T'},
+  {id:'sn',  name:'쇼핑엔티',     short:'ENT', color:'#4f46e5', type:'T'},
+  {id:'ws',  name:'W쇼핑',        short:'W', color:'#65a30d', type:'T'},
+];
+// 건강식품 전용: 세부 카테고리
+const CATS = [
+  {id:'ginseng', name:'홍삼/인삼',     icon:'🌿', color:'#c2410c', func:'면역력 증진 · 피로 개선 · 혈소판 응집 억제를 통한 혈액흐름'},
+  {id:'probio',  name:'유산균/장건강', icon:'🦠', color:'#7c6cff', func:'유익균 증식 및 유해균 억제 · 배변활동 원활'},
+  {id:'omega',   name:'오메가3/혈행',  icon:'🐟', color:'#2563eb', func:'혈중 중성지질 개선 · 혈행 개선 · 건조한 눈 개선'},
+  {id:'joint',   name:'관절/뼈',       icon:'🦴', color:'#64748b', func:'관절 및 연골 건강 · 뼈 형성과 유지'},
+  {id:'collagen',name:'콜라겐/이너뷰티', icon:'✨', color:'#ec4899', func:'피부 보습 · 자외선에 의한 피부손상 보호'},
+  {id:'vitamin', name:'비타민/미네랄', icon:'🍊', color:'#f59e0b', func:'에너지 이용 · 항산화 · 정상적인 면역기능'},
+  {id:'eye',     name:'눈건강',        icon:'👁️', color:'#0d9488', func:'노화로 인해 감소될 수 있는 황반색소밀도 유지'},
+  {id:'diet',    name:'다이어트/체지방', icon:'⚖️', color:'#16a34a', func:'체지방 감소 · 식후 혈당 상승 억제'},
+  {id:'liver',   name:'간건강',        icon:'🫀', color:'#9f1239', func:'간 건강 · 알코올성 손상으로부터 간 보호'},
+  {id:'juice',   name:'건강즙/진액',   icon:'🍯', color:'#a16207', func:'원료에 따라 다름 (일반식품은 기능성 표시 불가 — 제품 표시사항 확인)'},
+  {id:'etc',     name:'기타 건강식품', icon:'💊', color:'#94a3b8', func:'제품 표시사항 확인'},
+];
+const POOL = {
+  ginseng:{brands:['정관원','홍삼명가','한삼인정','고려진생'],items:['6년근 홍삼정 스틱 90포','홍삼 농축액 240g 4병','홍삼정 에브리타임 120포','흑삼 진액 30포 4박스','키즈 홍삼 젤리 60포']},
+  probio: {brands:['락토랩','장건강연구소','바이오프렌즈','뉴트리온'],items:['프로바이오틱스 12개월분','100억 보장 유산균 6박스','신바이오틱스 360포','모유유래 유산균 12통','포스트바이오틱스 6개월분']},
+  omega:  {brands:['씨앤리치','오메가하우스','뉴트리온','바이오랩'],items:['rTG 오메가3 12개월분','알티지 오메가3 6박스','크릴오일 300캡슐','식물성 오메가3 6개월분']},
+  joint:  {brands:['조인트케어','하루건강','본앤조인트'],items:['관절 MSM 6개월분','보스웰리아 12박스','칼슘 마그네슘 비타민D 12개월분','초록입홍합 6개월분','NAG 관절연골 8박스']},
+  collagen:{brands:['콜라겐랩','이너글로우','셀리안뉴트리'],items:['저분자 콜라겐 펩타이드 120포','먹는 히알루론산 6박스','엘라스틴 콜라겐 젤리 60포','피쉬콜라겐 3000 12박스']},
+  vitamin:{brands:['그린웰','데일리비타','뉴트리온','바이오랩'],items:['멀티비타민 미네랄 12개월분','비타민D 4000IU 12통','고함량 비타민C 1000 600정','활성 비타민B 컴플렉스 6개월분','마그네슘 아연 6박스']},
+  eye:    {brands:['아이브라이트','루테인하우스','하루건강'],items:['루테인 지아잔틴 12개월분','마리골드 루테인 6박스','빌베리 아스타잔틴 6개월분']},
+  diet:   {brands:['슬림핏랩','바디라인','그린웰'],items:['가르시니아 12주 프로그램','락토페린 다이어트 6박스','시서스 탄수컷 8주분','카테킨 녹차추출물 6박스']},
+  liver:  {brands:['리버케어','간편한하루','한삼인정'],items:['밀크씨슬 12개월분','헛개 진액 90포','UDCA 간건강 6박스']},
+  juice:  {brands:['자연담은','명가즙','제주농원'],items:['도라지배즙 90포','상황버섯 진액 6박스','여주 발효효소 3개월분','흑마늘 진액 60포']},
+};
+const CAT_WEIGHT = {ginseng:16,probio:18,omega:13,joint:14,collagen:11,vitamin:10,eye:7,diet:7,liver:4,juice:8};
+const HOSTS = ['정유진','김민호','이소라','박지훈','최하늘','윤서아','강태오','한예린'];
+
+function hashStr(s){let h=1779033703^s.length;for(let i=0;i<s.length;i++){h=Math.imul(h^s.charCodeAt(i),3432918353);h=h<<13|h>>>19}return h>>>0}
+function rng(seed){let a=seed;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const pick=(r,arr)=>arr[Math.floor(r()*arr.length)];
+function wpick(r,w){const tot=Object.values(w).reduce((a,b)=>a+b,0);let x=r()*tot;for(const k in w){x-=w[k];if(x<=0)return k}return Object.keys(w)[0]}
+const PRICE={ginseng:[79,239],probio:[59,189],omega:[49,159],joint:[59,179],collagen:[49,149],vitamin:[39,129],eye:[49,139],diet:[59,169],liver:[39,129],juice:[39,199]};
+function priceFor(r,cat){const b=PRICE[cat];return Math.round((b[0]+r()*(b[1]-b[0]))*10)*100-100}
+// 시간대별 건강식품 편성 확률 (오전·심야 편성이 많은 업계 특성 반영)
+function healthProb(h){return h>=6&&h<9?.45:h>=9&&h<12?.38:h>=12&&h<18?.2:h>=18&&h<20?.18:h>=20&&h<24?.26:.42}
+const dayCache = {};
+/* 실데이터: data/manifest.json + data/days/YYYY-MM-DD.json (collector가 생성) */
+const LIVE={on:false,manifest:null};
+let MET={sales:true,name:'추정 매출',unit:'억원',fmt:n=>eok(n)};
+async function loadLive(){
+  try{
+    const r=await fetch('data/manifest.json',{cache:'no-store'});if(!r.ok)throw 0;
+    const m=await r.json();if(!Array.isArray(m.days)||!m.days.length)throw 0;
+    const days=await Promise.all(m.days.map(d=>fetch(`data/days/${encodeURIComponent(d)}.json`,{cache:'no-store'}).then(x=>x.ok?x.json():{items:[]}).catch(()=>({items:[]}))));
+    if(!m.hasSales)MET={sales:false,name:'방송 시간',unit:'시간',fmt:n=>(n>=100?Math.round(n).toLocaleString():n.toFixed(1))+'시간'};
+    m.days.forEach((d,i)=>{dayCache[d]=(days[i].items||[]).filter(it=>chMap[it.ch]&&catMap[it.cat]).map(it=>{const dur=it.end-it.start;
+      return {...it,date:it.day,dur,brand:it.brand||'',isNew:!!it.isNew,rerun:!!it.rerun,v:m.hasSales?(it.sales||0):dur/60}})});
+    LIVE.on=true;LIVE.manifest=m;
+    // 데이터가 있거나 자동 수집 중인 채널만 표시
+    const active=new Set((m.sources||[]).filter(x=>x.method==='auto'||x.healthCount>0).map(x=>x.ch));
+    Object.values(dayCache).forEach(l=>l.forEach(b=>active.add(b.ch)));
+    for(let i=CHANNELS.length-1;i>=0;i--)if(!active.has(CHANNELS[i].id))CHANNELS.splice(i,1);
+  }catch(e){LIVE.on=false}
+}
+function getDay(key){
+  if(LIVE.on)return dayCache[key]||[];
+  if(dayCache[key])return dayCache[key];
+  const out=[];
+  for(const ch of CHANNELS){
+    const r=rng(hashStr(key+ch.id));
+    let t=6*60;
+    while(t<26*60){
+      const dur=pick(r,[40,50,60,60,60,60,70,80,90]);
+      const h=Math.floor(t/60)%24;
+      if(r()>healthProb(h)){t+=dur;continue}   // 건강식품 외 방송은 제외
+      const cat=wpick(r,CAT_WEIGHT);
+      const P=POOL[cat]; const brand=pick(r,P.brands); const item=pick(r,P.items);
+      const price=priceFor(r,cat); const discount=pick(r,[0,10,15,20,25,30,35,40,45,50]);
+      const orig=discount?Math.round(price/(1-discount/100)/100)*100:price;
+      const prime=(h>=20&&h<=23)?1.8:(h>=7&&h<=11)?1.4:(h>=1&&h<=5)?0.45:1;
+      const chW=ch.type==='TV'?1.6:0.7;
+      const catW={ginseng:1.3,probio:1.15,omega:1,joint:1.1,collagen:.95,vitamin:.85,eye:.9,diet:1,liver:.8,juice:.9}[cat];
+      const sales=Math.round((0.5+r()*3)*prime*chW*catW*(dur/60)*10)/10; // 억원
+      out.push({
+        id:key+'-'+ch.id+'-'+t, date:key, ch:ch.id, start:t, end:t+dur, dur, cat, brand,
+        title:`[${brand}] ${item}${r()<.25?' 역대최대 구성':r()<.2?' 단독 특가':''}`,
+        price, orig, discount, sales, v:sales, orders:Math.max(1,Math.round(sales*1e8/price/(1.2+r()))),
+        host:pick(r,HOSTS)+' · '+pick(r,HOSTS), isNew:r()<.1, rerun:r()<.22,
+      });
+      t+=dur;
+    }
+  }
+  return dayCache[key]=out;
+}
+
+/* ======================================================================
+   Helpers
+   ====================================================================== */
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const chMap=Object.fromEntries(CHANNELS.map(c=>[c.id,c])), catMap=Object.fromEntries(CATS.map(c=>[c.id,c]));
+const fmtKey=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const addDays=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const WD=['일','월','화','수','목','금','토'];
+const hm=m=>{const h=Math.floor(m/60)%24,mm=m%60;return `${String(h).padStart(2,'0')}:${String(mm).padStart(2,'0')}`};
+const won=n=>n.toLocaleString('ko-KR')+'원';
+const eok=n=>n>=10000?(n/10000).toFixed(2)+'조':n>=100?Math.round(n).toLocaleString()+'억':n.toFixed(1)+'억';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeUrl=u=>/^https:\/\//.test(u||'')?esc(u):'';
+function thumb(b,size){const k=catMap[b.cat],st=size?` style="width:${size}px;height:${size}px;font-size:${Math.round(size/2.1)}px"`:'';
+  const img=safeUrl(b.img);return `<div class="thumb"${st}>${img?`<img src="${img}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith('${k.icon}')">`:k.icon}</div>`}
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+function cssVar(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim()}
+
+const TODAY=new Date(); TODAY.setHours(0,0,0,0);
+const state={
+  tab:'schedule', date:new Date(TODAY), weekStart:addDays(TODAY,-3),
+  chs:new Set(CHANNELS.map(c=>c.id)), cat:'all', view:'timeline', q:'',
+  period:7, heat:'count', sort:{k:'start',d:1}, favs:new Set(store.get('favs',[])),
+};
+function nowMin(){const n=new Date();let m=n.getHours()*60+n.getMinutes();if(m<6*60)m+=24*60;return m}
+function isTodaySel(){return fmtKey(state.date)===fmtKey(TODAY)}
+function matches(b){
+  if(!state.chs.has(b.ch))return false;
+  if(state.cat!=='all'&&b.cat!==state.cat)return false;
+  if(state.q){const q=state.q.toLowerCase();if(!(b.title.toLowerCase().includes(q)||b.brand.toLowerCase().includes(q)))return false}
+  return true;
+}
+function range(days){const arr=[];for(let i=days-1;i>=0;i--)arr.push(fmtKey(addDays(TODAY,-i)));return arr}
+
+/* ======================================================================
+   SCHEDULE
+   ====================================================================== */
+function renderDates(){
+  const el=$('#dates');el.innerHTML='';
+  for(let i=0;i<7;i++){
+    const d=addDays(state.weekStart,i), k=fmtKey(d);
+    const b=document.createElement('button');
+    b.className='date'+(d.getDay()===0?' sun':d.getDay()===6?' sat':'')+(k===fmtKey(state.date)?' on':'');
+    b.innerHTML=`<span class="dw">${WD[d.getDay()]}</span><span class="dd">${d.getDate()}</span>${k===fmtKey(TODAY)?'<span class="today">오늘</span>':`<span class="today" style="visibility:hidden">.</span>`}`;
+    b.onclick=()=>{state.date=d;renderSchedule()};
+    el.appendChild(b);
+  }
+}
+function renderFilters(){
+  const cf=$('#chFilter');
+  const allOn=state.chs.size===CHANNELS.length;
+  cf.innerHTML=`<button class="chip ${allOn?'on':''}" data-ch="all">전체</button>
+    <button class="chip" data-ch="TV">TV홈쇼핑</button><button class="chip" data-ch="T">T커머스</button>`+
+    CHANNELS.map(c=>`<button class="chip ${!allOn&&state.chs.has(c.id)?'on':''}" data-ch="${c.id}"><span class="dot" style="background:${c.color}"></span>${c.name}</button>`).join('');
+  cf.onclick=e=>{
+    const b=e.target.closest('[data-ch]');if(!b)return;const v=b.dataset.ch;
+    if(v==='all')state.chs=new Set(CHANNELS.map(c=>c.id));
+    else if(v==='TV'||v==='T')state.chs=new Set(CHANNELS.filter(c=>c.type===v).map(c=>c.id));
+    else{
+      if(state.chs.size===CHANNELS.length)state.chs=new Set([v]);
+      else if(state.chs.has(v)){state.chs.delete(v);if(!state.chs.size)state.chs=new Set(CHANNELS.map(c=>c.id))}
+      else state.chs.add(v);
+    }
+    renderSchedule();
+  };
+  const kf=$('#catFilter');
+  kf.innerHTML=`<button class="chip ${state.cat==='all'?'on':''}" data-cat="all">전체</button>`+
+    CATS.map(c=>`<button class="chip ${state.cat===c.id?'on':''}" data-cat="${c.id}">${c.icon} ${c.name}</button>`).join('');
+  kf.onclick=e=>{const b=e.target.closest('[data-cat]');if(!b)return;state.cat=b.dataset.cat;renderSchedule()};
+}
+function renderOnAir(){
+  const wrap=$('#onairWrap');
+  if(!isTodaySel()){wrap.classList.add('hidden');return}
+  const nm=nowMin(), data=getDay(fmtKey(TODAY)).filter(b=>b.start<=nm&&b.end>nm&&matches(b));
+  if(!data.length){wrap.classList.add('hidden');return}
+  wrap.classList.remove('hidden');
+  $('#onair').innerHTML=data.map(b=>{const c=chMap[b.ch],k=catMap[b.cat],pct=Math.round((nm-b.start)/b.dur*100);
+    return `<div class="card onair-item" data-id="${b.id}">${thumb(b)}<div style="min-width:0;flex:1">
+      <div class="ch"><span class="dot" style="width:8px;height:8px;border-radius:50%;background:${c.color}"></span>${c.name}<span style="color:var(--text-3);font-weight:400">${hm(b.start)}~${hm(b.end)}</span></div>
+      <div class="t">${esc(b.title)}</div><div class="p">${b.discount?`<span class="disc">${b.discount}%</span> `:''}${won(b.price)}</div>
+      <div class="prog"><i style="width:${pct}%"></i></div></div></div>`}).join('');
+}
+const PX=1.7; // px per minute
+function renderTimeline(){
+  const data=getDay(fmtKey(state.date)), chs=CHANNELS.filter(c=>state.chs.has(c.id));
+  const H=20*60*PX, today=isTodaySel(), nm=nowMin();
+  const colW=chs.length<=4?'minmax(220px,1fr)':'minmax(168px,1fr)';
+  let html=`<div class="tl-grid" style="grid-template-columns:56px repeat(${chs.length},${colW});--hour:${60*PX}px">`;
+  html+=`<div class="tl-corner"></div>`;
+  html+=chs.map(c=>`<div class="tl-head"><span class="logo-c" style="background:${c.color}">${c.short}</span>${c.name}</div>`).join('');
+  html+=`<div class="tl-times" style="height:${H}px">`+Array.from({length:20},(_,i)=>`<div style="top:${i*60*PX}px">${String((6+i)%24).padStart(2,'0')}:00</div>`).join('')+`</div>`;
+  let shown=0;
+  for(const c of chs){
+    html+=`<div class="tl-col" style="height:${H}px">`;
+    for(const b of data.filter(x=>x.ch===c.id)){
+      const ok=matches(b); if(ok)shown++;
+      const live=today&&b.start<=nm&&b.end>nm, past=today&&b.end<=nm;
+      const h=b.dur*PX-4, k=catMap[b.cat];
+      html+=`<div class="prog-item ${live?'live':''} ${past?'past':''} ${ok?'':'dim'}" style="--c:${c.color};top:${(b.start-360)*PX+2}px;height:${h}px" data-id="${b.id}">
+        <div class="tm">${hm(b.start)}-${hm(b.end)} ${live?'<span class="live-pill">LIVE</span>':''}${b.isNew?'<span class="new-pill">NEW</span>':''}</div>
+        <div class="nm">${esc(b.title)}</div>
+        ${h>62?`<div class="pr">${b.discount?`<span class="disc">${b.discount}%</span> `:''}${won(b.price)}</div>`:''}
+        ${h>86?`<span class="ct">${k.icon} ${k.name}</span>`:''}
+      </div>`;
+    }
+    html+=`</div>`;
+  }
+  if(today)html+=`<div class="now-line" style="top:${46+(nm-360)*PX}px"><span>${hm(nm)}</span></div>`;
+  html+=`</div>`;
+  const tl=$('#timeline');tl.innerHTML=html;
+  $('#countInfo').textContent=`${chs.length}개 채널 · ${shown.toLocaleString()}개 방송`;
+  if(!tl.dataset.scrolled){const vis=data.filter(b=>chs.some(c=>c.id===b.ch)&&matches(b));const nxt=today?vis.find(b=>b.end>nm):null;const target=today&&nxt?Math.min(nm,nxt.start):today&&!vis.length?nm:(vis[0]?vis[0].start:nm);tl.scrollTop=Math.max(0,(target-360)*PX-120);tl.dataset.scrolled=1}
+}
+function renderList(){
+  const today=isTodaySel(), nm=nowMin();
+  const {k,d}=state.sort;
+  const rows=getDay(fmtKey(state.date)).filter(matches).sort((a,b)=>{
+    const va=k==='ch'?chMap[a.ch].name:k==='cat'?catMap[a.cat].name:a[k], vb=k==='ch'?chMap[b.ch].name:k==='cat'?catMap[b.cat].name:b[k];
+    return (va>vb?1:va<vb?-1:a.start-b.start)*d;
+  });
+  const cols=[['fav',''],['start','방송시간'],['ch','채널'],['cat','카테고리'],['title','상품명'],['price','판매가',1],['discount','할인율',1],['v',MET.name,1]];
+  $('#countInfo').textContent=`${rows.length.toLocaleString()}개 방송`;
+  if(!rows.length){$('#list').innerHTML='<div class="empty">조건에 맞는 방송이 없습니다.</div>';return}
+  $('#list').innerHTML=`<table><thead><tr>${cols.map(([key,l,n])=>`<th class="${n?'num':''}" data-k="${key}">${l}${k===key?(d>0?' ▲':' ▼'):''}</th>`).join('')}</tr></thead><tbody>`+
+  rows.map(b=>{const c=chMap[b.ch],ct=catMap[b.cat],live=today&&b.start<=nm&&b.end>nm;
+    return `<tr data-id="${b.id}"><td><button class="star ${state.favs.has(b.title)?'on':''}" data-fav="${esc(b.title)}">★</button></td>
+    <td>${hm(b.start)} ~ ${hm(b.end)} ${live?'<span class="live-pill">LIVE</span>':''}</td>
+    <td><span class="ch-tag"><i style="background:${c.color}"></i>${c.name}</span></td>
+    <td>${ct.icon} ${ct.name}</td>
+    <td><div class="prd">${thumb(b)}<div>${esc(b.title)} ${b.isNew?'<span class="new-pill">NEW</span>':''}<div style="font-size:12px;color:var(--text-3)">${esc(b.brand||b.program||'')}${b.rerun?' · 재방송':''}</div></div></div></td>
+    <td class="num"><b>${won(b.price)}</b>${b.discount?`<div class="strike">${won(b.orig)}</div>`:''}</td>
+    <td class="num">${b.discount?`<span class="disc">${b.discount}%</span>`:'-'}</td>
+    <td class="num">${MET.fmt(b.v)}</td></tr>`}).join('')+`</tbody></table>`;
+}
+function renderSchedule(){
+  renderDates();renderFilters();renderOnAir();
+  $('#timeline').classList.toggle('hidden',state.view!=='timeline');$('#timeline').dataset.scrolled='';
+  $('#list').classList.toggle('hidden',state.view!=='list');
+  state.view==='timeline'?renderTimeline():renderList();
+  if(LIVE.on){const u=new Date(LIVE.manifest.updatedAt);$('#updated').textContent=`최종 수집 ${fmtKey(u)} ${String(u.getHours()).padStart(2,'0')}:${String(u.getMinutes()).padStart(2,'0')}`}
+  else $('#updated').textContent='샘플 데이터';
+  renderSources();
+}
+
+function renderSources(){
+  if(!LIVE.on)return;
+  const S=LIVE.manifest.sources||[], card=$('#srcCard');card.hidden=false;
+  const label={ok:'정상',partial:'일부 실패',error:'실패',none:'데이터 없음'};
+  const t=d=>{if(!d)return '-';const x=new Date(d);return `${x.getMonth()+1}/${x.getDate()} ${String(x.getHours()).padStart(2,'0')}:${String(x.getMinutes()).padStart(2,'0')}`};
+  $('#srcSub').textContent=`자동 ${S.filter(x=>x.method==='auto').length}개 채널 · CSV ${S.filter(x=>x.method==='csv'&&x.healthCount).length}개 채널`;
+  $('#srcTable').innerHTML=`<table><thead><tr><th>채널</th><th>수집 방식</th><th>상태</th><th>최근 성공</th><th class="num">건강식품 방송</th></tr></thead><tbody>`+
+    S.map(x=>`<tr style="cursor:default"><td>${esc(x.name)}</td><td>${x.method==='auto'?'자동 (공개 편성표)':'CSV 입력'}</td><td><span class="st ${esc(x.status)}">${label[x.status]||esc(x.status)}</span></td><td>${t(x.lastSuccess||(x.healthCount?x.lastRun:null))}</td><td class="num">${x.healthCount||0}</td></tr>`).join('')+`</tbody></table>`;
+}
+
+/* ======================================================================
+   MODAL
+   ====================================================================== */
+function findById(id){const key=id.slice(0,10);return getDay(key).find(b=>b.id===id)}
+function openModal(id){
+  const b=findById(id);if(!b)return;
+  const c=chMap[b.ch],k=catMap[b.cat];
+  // 최근 30일 동일 상품 방송 이력
+  const norm=t=>String(t).replace(/\[.*?\]|\(.*?\)|\s|_R$/g,'');
+  const same=x=>(b.productId&&x.productId===b.productId)||(b.brand&&x.brand===b.brand&&x.cat===b.cat)||norm(x.title)===norm(b.title);
+  const hist=[];for(const key of range(30)){for(const x of getDay(key))if(x.id!==b.id&&same(x))hist.push(x)}
+  hist.sort((a,b2)=>b2.date.localeCompare(a.date)||b2.start-a.start);
+  const avg=hist.length?hist.reduce((s,x)=>s+x.v,0)/hist.length:b.v;
+  const fav=state.favs.has(b.title);
+  $('#modalRoot').innerHTML=`<div class="modal-bg"><div class="card modal" role="dialog">
+    <div class="modal-top">${thumb(b,96)}<div style="flex:1;min-width:0">
+      <div class="ch-tag" style="font-size:12px"><i style="background:${c.color}"></i>${c.name} · ${b.date} ${hm(b.start)}~${hm(b.end)}</div>
+      <h2>${esc(b.title)}</h2>
+      <div class="meta"><span>${k.icon} ${k.name}</span>${b.brand?`<span>${esc(b.brand)}</span>`:''}<span>${b.dur}분</span>${b.program?`<span>${esc(b.program)}</span>`:''}${b.rerun?'<span>재방송</span>':''}${b.isNew?'<span>신규 론칭</span>':''}${b.host?`<span>쇼호스트 ${esc(b.host)}</span>`:''}</div>
+    </div><button class="close" data-close>×</button></div>
+    <div class="modal-grid">
+      <div><div class="l">판매가</div><div class="v">${won(b.price)}</div></div>
+      <div><div class="l">할인율</div><div class="v ${b.discount?'up':''}">${b.discount?b.discount+'%':'-'}</div></div>
+      <div><div class="l">정상가</div><div class="v">${won(b.orig)}</div></div>
+      ${MET.sales?`<div><div class="l">추정 매출</div><div class="v">${MET.fmt(b.v)}</div></div>
+      <div><div class="l">추정 주문수</div><div class="v">${b.orders?b.orders.toLocaleString()+'건':'-'}</div></div>
+      <div><div class="l">동일 상품 평균 대비</div><div class="v ${b.v>=avg?'up':'down'}">${b.v>=avg?'▲':'▼'} ${Math.abs((b.v/avg-1)*100).toFixed(0)}%</div></div>`
+      :`<div><div class="l">방송 길이</div><div class="v">${b.dur}분</div></div>
+      <div><div class="l">최근 30일 방송</div><div class="v">${hist.length+1}회</div></div>
+      <div><div class="l">판매 페이지</div><div class="v" style="font-size:14px">${safeUrl(b.url)?`<a href="${safeUrl(b.url)}" target="_blank" rel="noopener" style="color:var(--brand-text)">상품 보기 ↗</a>`:'-'}</div></div>`}
+    </div>
+    <div class="modal-sec" style="border-bottom:1px solid var(--border)"><h4>주요 기능성 (식약처 인정 기능성 표시 예시)</h4><div style="color:var(--text-2)">${k.icon} ${k.func}</div></div>
+    <div class="modal-sec"><h4>최근 30일 동일 상품 방송 이력 (${hist.length}회)</h4>
+      ${hist.length?`<ul class="rank">${hist.slice(0,6).map(x=>`<li data-id="${x.id}"><div class="info"><b>${esc(x.title)}</b><span>${x.date} ${hm(x.start)} · ${chMap[x.ch].name}</span></div><div class="val">${MET.sales?MET.fmt(x.v):x.dur+'분'}</div></li>`).join('')}</ul>`:'<div style="color:var(--text-3)">이력이 없습니다.</div>'}
+    </div>
+    <div class="modal-sec" style="display:flex;gap:8px;justify-content:flex-end;border-top:1px solid var(--border)">
+      <button class="btn ghost" data-close>닫기</button>
+      <button class="btn" data-fav="${esc(b.title)}">${fav?'★ 관심상품 해제':'☆ 관심상품 등록'}</button>
+    </div></div></div>`;
+}
+function toggleFav(t){state.favs.has(t)?state.favs.delete(t):state.favs.add(t);store.set('favs',[...state.favs])}
+
+/* ======================================================================
+   STATS
+   ====================================================================== */
+const charts={};
+function mkChart(id,cfg){if(charts[id])charts[id].destroy();charts[id]=new Chart(document.getElementById(id),cfg)}
+function chartDefaults(){
+  Chart.defaults.font.family='"Noto Sans KR",sans-serif';Chart.defaults.font.size=12;
+  Chart.defaults.color=cssVar('--text-2');Chart.defaults.borderColor=cssVar('--border');
+  Chart.defaults.plugins.legend.labels.boxWidth=10;Chart.defaults.plugins.legend.labels.boxHeight=10;
+  Chart.defaults.maintainAspectRatio=false;
+}
+function collect(keys){const out=[];for(const k of keys)for(const b of getDay(k))if(state.chs.has(b.ch))out.push(b);return out}
+function renderStats(){
+  chartDefaults();
+  const P=state.period, keys=range(P), prevKeys=range(P*2).slice(0,P);
+  const cur=collect(keys), prev=collect(prevKeys);
+  const sum=(a,f)=>a.reduce((s,x)=>s+f(x),0);
+  const kp=(a)=>({n:a.length,sales:sum(a,x=>x.v),avgP:sum(a.filter(x=>x.price),x=>x.price)/Math.max(1,a.filter(x=>x.price).length),disc:sum(a,x=>x.discount)/Math.max(1,a.length),prods:new Set(a.map(x=>x.title)).size});
+  const A=kp(cur),B=kp(prev);
+  const delta=(a,b)=>{if(!b)return '이전 기간 데이터 없음';const p=(a/b-1)*100;return `<span class="${p>=0?'up':'down'}">${p>=0?'▲':'▼'} ${Math.abs(p).toFixed(1)}%</span> 이전 ${P===1?'일':'기간'} 대비`};
+  $('#kpis').innerHTML=[
+    ['📡','총 방송 수',A.n.toLocaleString(),'건',delta(A.n,B.n)],
+    ['💊','방송 상품 수',A.prods.toLocaleString(),'개',delta(A.prods,B.prods)],
+    ['💰',MET.name+' 합계',MET.fmt(A.sales),'',delta(A.sales,B.sales)],
+    ['🏷️','평균 판매가',Math.round(A.avgP/1000).toLocaleString(),'천원',delta(A.avgP,B.avgP)],
+    ['✂️','평균 할인율',A.disc.toFixed(1),'%',delta(A.disc,B.disc)],
+  ].map(([i,l,v,u,d])=>`<div class="card kpi"><div class="l">${i} ${l}</div><div class="v">${v}<small>${u}</small></div><div class="d">${d}</div></div>`).join('');
+
+  // trend
+  const tk=P===1?range(7):keys;
+  mkChart('cTrend',{data:{labels:tk.map(k=>k.slice(5).replace('-','/')),datasets:[
+    {type:'bar',label:'방송 수',data:tk.map(k=>getDay(k).filter(b=>state.chs.has(b.ch)).length),backgroundColor:cssVar('--brand')+'55',borderRadius:6,yAxisID:'y'},
+    {type:'line',label:MET.name+'('+MET.unit+')',data:tk.map(k=>+sum(getDay(k).filter(b=>state.chs.has(b.ch)),x=>x.v).toFixed(MET.sales?1:2)),borderColor:'#ff6aa2',backgroundColor:'#ff6aa2',tension:.35,pointRadius:P===30?0:3,yAxisID:'y1'}]},
+    options:{interaction:{mode:'index',intersect:false},scales:{x:{grid:{display:false}},y:{beginAtZero:true,grid:{color:cssVar('--border')}},y1:{position:'right',beginAtZero:true,grid:{display:false}}}}});
+  // category doughnut
+  const catCnt=CATS.map(c=>cur.filter(b=>b.cat===c.id).length);
+  mkChart('cCat',{type:'doughnut',data:{labels:CATS.map(c=>c.name),datasets:[{data:catCnt,backgroundColor:CATS.map(c=>c.color),borderWidth:2,borderColor:cssVar('--surface')}]},
+    options:{cutout:'62%',plugins:{legend:{position:'right'},tooltip:{callbacks:{label:x=>` ${x.label}: ${x.raw}건 (${(x.raw/cur.length*100).toFixed(1)}%)`}}}}});
+  // channel bars
+  const chs=CHANNELS.filter(c=>state.chs.has(c.id)).map(c=>{const a=cur.filter(b=>b.ch===c.id);return {c,n:a.length,s:sum(a,x=>x.v)}}).sort((a,b)=>b.s-a.s);
+  const maxS=Math.max(...chs.map(x=>x.s),1);
+  $('#chBars').innerHTML=chs.map(x=>`<div class="bar-row"><span class="ch-tag"><i style="background:${x.c.color}"></i>${x.c.name}</span><div class="track"><i style="width:${x.s/maxS*100}%;background:${x.c.color}"></i></div><span class="n">${MET.fmt(x.s)} <span style="color:var(--text-3);font-weight:400">· ${x.n}건</span></span></div>`).join('');
+  // hour
+  const hrs=Array.from({length:20},(_,i)=>(6+i)%24);
+  mkChart('cHour',{type:'bar',data:{labels:hrs.map(h=>h+'시'),datasets:[
+    {label:'방송 수',data:hrs.map((h,i)=>cur.filter(b=>Math.floor(b.start/60)===6+i).length),backgroundColor:hrs.map(h=>h>=20&&h<=23?cssVar('--brand'):cssVar('--brand')+'66'),borderRadius:4}]},
+    options:{plugins:{legend:{display:false}},scales:{x:{grid:{display:false}},y:{beginAtZero:true}}}});
+  // top products
+  $('#topProducts').innerHTML=[...cur].sort((a,b)=>b.v-a.v).slice(0,10).map((b,i)=>`<li data-id="${b.id}"><span class="no">${i+1}</span>${thumb(b,38)}<div class="info"><b>${esc(b.title)}</b><span>${chMap[b.ch].name} · ${b.date.slice(5)} ${hm(b.start)}</span></div><div class="val">${MET.fmt(b.v)}</div></li>`).join('');
+  // top brands
+  const br={};for(const b of cur){if(!b.brand)continue;(br[b.brand]??={n:0,s:0,cat:b.cat});br[b.brand].n++;br[b.brand].s+=b.v}
+  $('#topBrands').innerHTML=!Object.keys(br).length?'<li style="cursor:default;color:var(--text-3)">브랜드 정보가 있는 방송이 없습니다. (판매처가 브랜드를 제공하지 않거나 CSV의 brand 열이 비어 있음)</li>':Object.entries(br).sort((a,b)=>b[1].n-a[1].n).slice(0,10).map(([n,v],i)=>`<li style="cursor:default"><span class="no">${i+1}</span><div class="info"><b>${esc(n)}</b><span>${catMap[v.cat].icon} ${catMap[v.cat].name}</span></div><div class="val">${v.n}회<div style="font-size:12px;color:var(--text-3);font-weight:500">${MET.fmt(v.s)}</div></div></li>`).join('');
+  // price
+  const bins=[[0,50000,'~5만'],[50000,80000,'5~8만'],[80000,110000,'8~11만'],[110000,140000,'11~14만'],[140000,170000,'14~17만'],[170000,200000,'17~20만'],[200000,1e12,'20만~']];
+  mkChart('cPrice',{type:'bar',data:{labels:bins.map(b=>b[2]),datasets:[{label:'방송 수',data:bins.map(([a,z])=>cur.filter(b=>b.price>=a&&b.price<z).length),backgroundColor:'#7c6cff',borderRadius:6}]},
+    options:{plugins:{legend:{display:false}},scales:{x:{grid:{display:false}},y:{beginAtZero:true}}}});
+}
+
+/* ======================================================================
+   INSIGHT
+   ====================================================================== */
+function renderInsight(){
+  chartDefaults();
+  const keys=range(7), prevKeys=range(14).slice(0,7);
+  const cur=collect(keys), prev=collect(prevKeys), today=collect([fmtKey(TODAY)]);
+  if(!cur.length){$('#insHero').innerHTML='<h2>최근 7일 건강식품 방송 데이터가 없습니다</h2><p>수집이 진행되면 자동으로 인사이트가 표시됩니다.</p>';$('#insCards').innerHTML='';}
+  const sum=(a,f)=>a.reduce((s,x)=>s+f(x),0);
+  const byCat=a=>Object.fromEntries(CATS.map(c=>[c.id,a.filter(b=>b.cat===c.id)]));
+  const cc=byCat(cur), pc=byCat(prev);
+  const growth=CATS.map(c=>({c,g:(cc[c.id].length/Math.max(1,pc[c.id].length)-1)*100,s:sum(cc[c.id],x=>x.v)})).sort((a,b)=>b.g-a.g);
+  const prime=cur.filter(b=>{const h=Math.floor(b.start/60)%24;return h>=20&&h<=23});
+  const topCat=CATS.map(c=>({c,n:cc[c.id].length})).sort((a,b)=>b.n-a.n)[0];
+  const primeCat=CATS.map(c=>({c,n:prime.filter(b=>b.cat===c.id).length})).sort((a,b)=>b.n-a.n)[0];
+  const salesTotal=sum(cur,x=>x.v), prevTotal=sum(prev,x=>x.v);
+  const topCh=CHANNELS.filter(c=>state.chs.has(c.id)).map(c=>({c,s:sum(cur.filter(b=>b.ch===c.id),x=>x.v)})).sort((a,b)=>b.s-a.s)[0];
+  const bestHour=Array.from({length:20},(_,i)=>({h:(6+i)%24,s:sum(cur.filter(b=>Math.floor(b.start/60)===6+i),x=>x.v)})).sort((a,b)=>b.s-a.s)[0];
+  if(!cur.length)return;
+  const discCh=CHANNELS.filter(c=>state.chs.has(c.id)).map(c=>{const a=cur.filter(b=>b.ch===c.id&&b.price);return{c,d:sum(a,x=>x.discount)/Math.max(1,a.length)}}).sort((a,b)=>b.d-a.d)[0];
+  const g=prevTotal?(salesTotal/prevTotal-1)*100:null, hasPrev=prev.length>0;
+
+  $('#insHero').innerHTML=`<h2>${hasPrev?`이번 주 건강식품 방송은 ‘${growth[0].c.name}’ 편성 확대가 두드러졌습니다`:`이번 주 건강식품 방송은 ‘${topCat.c.name}’ 편성이 가장 많습니다`}</h2>
+    <p>최근 7일 건강식품 방송은 ${cur.length}회, ${MET.name} 합계는 ${MET.fmt(salesTotal)}${g==null?'(전주 비교 데이터 없음)':`로 전주 대비 ${g>=0?'+':''}${g.toFixed(1)}% ${g>=0?'증가':'감소'}`}했으며, ${prime.length?`프라임타임(20~23시)은 ${primeCat.c.name} 제품이 가장 많이 편성되었습니다.`:'프라임타임(20~23시) 건강식품 편성은 없었습니다.'}</p>
+    <div class="tags"><span>#${(hasPrev?growth[0]:topCat).c.name} 강세</span><span>#${topCh.c.name} ${MET.sales?'매출':'편성'} 1위</span><span>#${bestHour.h}시 골든타임</span><span>#${discCh.c.name} 할인 공세</span></div>`;
+
+  $('#insCards').innerHTML=[
+    hasPrev?['📈','편성 증가 1위 세부 분류',`${growth[0].c.icon} ${growth[0].c.name}`,`전주 대비 방송 수 ${growth[0].g>=0?'+':''}${growth[0].g.toFixed(1)}% · ${MET.name} ${MET.fmt(growth[0].s)}`]
+          :['📈','최다 편성 세부 분류',`${topCat.c.icon} ${topCat.c.name}`,`최근 7일 ${topCat.n}회 방송 (전주 비교 데이터 없음)`],
+    ['🏆',MET.name+' 1위 채널',topCh.c.name,`최근 7일 ${MET.fmt(topCh.s)} · 전체의 ${(topCh.s/salesTotal*100).toFixed(1)}%`],
+    ['⏰',MET.sales?'매출 골든타임':'최다 편성 시간대',`${bestHour.h}시 ~ ${(bestHour.h+1)%24}시`,`해당 시간대 ${MET.name} ${MET.fmt(bestHour.s)}`],
+    ['✂️','가장 공격적인 할인',discCh.c.name,`평균 할인율 ${discCh.d.toFixed(1)}% (전체 평균 ${(sum(cur,x=>x.discount)/cur.length).toFixed(1)}%)`],
+  ].map(([i,h,b,p])=>`<div class="card ins-card"><div class="ic">${i}</div><h4>${h}</h4><div class="big">${b}</div><p>${p}</p></div>`).join('');
+
+  renderHeat(cur);
+
+  // category trend (top 5)
+  const top5=[...CATS].sort((a,b)=>cc[b.id].length-cc[a.id].length).slice(0,5);
+  mkChart('cCatTrend',{type:'line',data:{labels:keys.map(k=>k.slice(5).replace('-','/')),datasets:top5.map(c=>({label:c.name,data:keys.map(k=>getDay(k).filter(b=>b.cat===c.id&&state.chs.has(b.ch)).length),borderColor:c.color,backgroundColor:c.color,tension:.35,pointRadius:3}))},
+    options:{interaction:{mode:'index',intersect:false},scales:{x:{grid:{display:false}},y:{beginAtZero:false}}}});
+  // channel discount/avg price
+  const chs=CHANNELS.filter(c=>state.chs.has(c.id));
+  const chStat=chs.map(c=>{const a=cur.filter(b=>b.ch===c.id&&b.price);return{d:sum(a,x=>x.discount)/Math.max(1,a.length),p:sum(a,x=>x.price)/Math.max(1,a.length)/10000}});
+  mkChart('cChDisc',{data:{labels:chs.map(c=>c.name),datasets:[
+    {type:'bar',label:'평균 할인율(%)',data:chStat.map(x=>+x.d.toFixed(1)),backgroundColor:chs.map(c=>c.color+'aa'),borderRadius:5,yAxisID:'y'},
+    {type:'line',label:'평균 판매가(만원)',data:chStat.map(x=>+x.p.toFixed(1)),borderColor:cssVar('--text-2'),backgroundColor:cssVar('--text-2'),pointRadius:3,yAxisID:'y1'}]},
+    options:{interaction:{mode:'index',intersect:false},scales:{x:{grid:{display:false},ticks:{maxRotation:50,autoSkip:false}},y:{beginAtZero:true},y1:{position:'right',grid:{display:false},beginAtZero:true}}}});
+
+  // clash: same cat, overlapping in prime time today
+  const tp=today.filter(b=>{const h=Math.floor(b.start/60)%24;return h>=20&&h<=23});
+  const clashes=[];
+  for(let slot=20*60;slot<24*60;slot+=60){
+    const s=tp.filter(b=>b.start<slot+60&&b.end>slot);
+    const uniq=[...new Map(s.map(b=>[b.ch,b])).values()];
+    if(uniq.length>=2)clashes.push({slot,items:uniq});
+  }
+  clashes.sort((a,b)=>b.items.length-a.items.length);
+  $('#clash').innerHTML=clashes.length?clashes.slice(0,4).map(x=>`<div class="clash-item"><div class="h"><span><b>${hm(x.slot)}~${hm(x.slot+60)}</b></span><span>${x.items.length}개 채널 동시 편성</span></div>
+    <div class="vs">${x.items.map(b=>`<span data-id="${b.id}" style="cursor:pointer;border-left:3px solid ${chMap[b.ch].color}">${chMap[b.ch].name} · ${catMap[b.cat].icon} ${esc(b.brand)} ${won(b.price)}</span>`).join('')}</div></div>`).join(''):'<div class="empty" style="padding:30px 0">동시간대 2개 채널 이상 건강식품 경쟁 편성이 없습니다.</div>';
+
+  // new
+  $('#newItems').innerHTML=cur.filter(b=>b.isNew).sort((a,b)=>b.v-a.v).slice(0,8).map(b=>`<li data-id="${b.id}">${thumb(b,38)}<div class="info"><b>${esc(b.title)}</b><span>${chMap[b.ch].name} · ${b.date.slice(5)} ${hm(b.start)}</span></div><div class="val"><span class="new-pill">NEW</span><div>${MET.fmt(b.v)}</div></div></li>`).join('');
+
+  const worst=growth[growth.length-1];
+  const night=cur.filter(b=>{const h=Math.floor(b.start/60)%24;return h>=0&&h<6});
+  $('#notes').innerHTML=[
+    hasPrev?`<b>${growth[0].c.name}</b> 편성이 전주 대비 ${growth[0].g.toFixed(1)}% 늘어 시즌 수요가 반영되고 있습니다. 반면 <b>${worst.c.name}</b>은 ${worst.g.toFixed(1)}%로 축소되었습니다.`:`전주 데이터가 쌓이면 세부 분류별 증감을 비교해 드립니다. 현재는 <b>${topCat.c.name}</b> 편성이 가장 많습니다.`,
+    prime.length?`프라임타임 편성의 ${(primeCat.n/prime.length*100).toFixed(0)}%가 <b>${primeCat.c.name}</b>에 집중되어 있어, 경쟁 회피를 위해 인접 시간대(19시, 23시) 편성을 검토할 만합니다.`:`최근 7일 프라임타임(20~23시) 건강식품 편성은 없었습니다. 건강식품은 주로 <b>${bestHour.h}시</b> 전후에 편성되고 있습니다.`,
+    `<b>${topCh.c.name}</b>이(가) 건강식품 ${MET.name} 1위이며, 방송당 평균 ${MET.name}은 ${MET.fmt(salesTotal/cur.length)}입니다.`,
+    `심야(00~06시) 건강식품 방송은 전체의 ${(night.length/cur.length*100).toFixed(0)}%, ${MET.name} 비중은 ${(sum(night,x=>x.v)/salesTotal*100).toFixed(1)}%입니다.${MET.sales?' 매출 비중이 편성 비중보다 낮다면 재방송·리마인드 중심 운영이 효율적입니다.':''}`,
+    `재방송(녹화·앵콜) 비중은 ${(cur.filter(b=>b.rerun).length/cur.length*100).toFixed(0)}%, 신규 론칭 상품은 ${cur.filter(b=>b.isNew).length}건입니다.${LIVE.on?' (신규 여부는 수집 이력이 7일 이상 쌓인 뒤부터 판정)':''}`,
+  ].map(s=>`<li>${s}</li>`).join('');
+}
+function renderHeat(cur){
+  const chs=CHANNELS.filter(c=>state.chs.has(c.id)), hrs=Array.from({length:20},(_,i)=>6+i);
+  const val=(c,h)=>{const a=cur.filter(b=>b.ch===c.id&&Math.floor(b.start/60)===h);return state.heat==='count'?a.length:a.reduce((s,x)=>s+x.v,0)};
+  const M=chs.map(c=>hrs.map(h=>val(c,h))), mx=Math.max(...M.flat(),1);
+  const brand=cssVar('--brand');
+  let html=`<div class="hl"></div>`+hrs.map(h=>`<div class="hh">${h%24}</div>`).join('');
+  chs.forEach((c,i)=>{html+=`<div class="hl"><span class="ch-tag"><i style="background:${c.color}"></i>${c.name}</span></div>`+
+    M[i].map((v,j)=>`<div class="hc" title="${c.name} ${hrs[j]%24}시: ${state.heat==='count'?v+'건':MET.fmt(v)}" style="background:color-mix(in srgb,${brand} ${Math.round(v/mx*92)+4}%,transparent)">${state.heat==='count'?v:v.toFixed(0)}</div>`).join('')});
+  const el=$('#heat');el.style.gridTemplateColumns=`120px repeat(${hrs.length},1fr)`;el.innerHTML=html;
+}
+
+/* ======================================================================
+   Wiring
+   ====================================================================== */
+function setTab(t){
+  state.tab=t;
+  $$('#gnb button').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));
+  ['schedule','stats','insight'].forEach(x=>$('#tab-'+x).classList.toggle('hidden',x!==t));
+  if(t==='schedule')renderSchedule();else if(t==='stats')renderStats();else renderInsight();
+  try{history.replaceState(null,'','#'+t)}catch(e){}
+  window.scrollTo(0,0);
+}
+$('#gnb').onclick=e=>{const b=e.target.closest('[data-tab]');if(b)setTab(b.dataset.tab)};
+$$('.date-nav').forEach(b=>b.onclick=()=>{state.weekStart=addDays(state.weekStart,+b.dataset.shift);state.date=addDays(state.date,+b.dataset.shift);renderSchedule()});
+$('#viewSeg').onclick=e=>{const b=e.target.closest('[data-view]');if(!b)return;state.view=b.dataset.view;$$('#viewSeg button').forEach(x=>x.classList.toggle('on',x===b));renderSchedule()};
+$('#periodSeg').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;state.period=+b.dataset.p;$$('#periodSeg button').forEach(x=>x.classList.toggle('on',x===b));renderStats()};
+$('#heatSeg').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;state.heat=b.dataset.m;$$('#heatSeg button').forEach(x=>x.classList.toggle('on',x===b));renderHeat(collect(range(7)))};
+$('#list').addEventListener('click',e=>{const th=e.target.closest('th[data-k]');if(th&&th.dataset.k!=='fav'){const k=th.dataset.k;state.sort=state.sort.k===k?{k,d:-state.sort.d}:{k,d:1};renderList()}});
+let qT;$('#q').oninput=e=>{clearTimeout(qT);qT=setTimeout(()=>{state.q=e.target.value.trim();if(state.tab!=='schedule')setTab('schedule');else renderSchedule()},200)};
+document.addEventListener('click',e=>{
+  const f=e.target.closest('[data-fav]');
+  if(f){e.stopPropagation();toggleFav(f.dataset.fav);if(f.classList.contains('star'))f.classList.toggle('on');else f.textContent=state.favs.has(f.dataset.fav)?'★ 관심상품 해제':'☆ 관심상품 등록';return}
+  if(e.target.matches('[data-close]')||e.target.classList.contains('modal-bg')){$('#modalRoot').innerHTML='';if(state.tab==='schedule'&&state.view==='list')renderList();return}
+  const it=e.target.closest('[data-id]');if(it)openModal(it.dataset.id);
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#modalRoot').innerHTML=''});
+// theme
+const savedTheme=store.get('theme',null);if(savedTheme)document.documentElement.dataset.theme=savedTheme;
+$('#themeBtn').onclick=()=>{const dark=document.documentElement.dataset.theme?document.documentElement.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+  document.documentElement.dataset.theme=dark?'light':'dark';store.set('theme',document.documentElement.dataset.theme);setTab(state.tab)};
+// live refresh every minute
+setInterval(()=>{if(state.tab==='schedule'&&isTodaySel()){renderOnAir();if(state.view==='timeline')renderTimeline()}},60000);
+
+loadLive().then(()=>{
+  state.chs=new Set(CHANNELS.map(c=>c.id));
+  $$('[data-met]').forEach(el=>el.textContent=MET.name);
+  const bar=$('#modeBar');
+  if(!LIVE.on){bar.hidden=false;bar.innerHTML='수집된 데이터(<code>data/manifest.json</code>)를 찾지 못해 <b>샘플 데이터</b>를 표시하고 있습니다. 수치와 브랜드는 실제가 아닙니다.'}
+  else if(!LIVE.manifest.hasSales){bar.hidden=false;bar.innerHTML='공개 편성표에는 매출 정보가 없어 <b>방송 시간</b>을 기준으로 통계를 보여줍니다. 매출 데이터를 연동하면 자동으로 추정 매출 기준으로 바뀝니다.'}
+  setTab(['stats','insight'].includes(location.hash.slice(1))?location.hash.slice(1):'schedule');
+});
+</script>
+</body>
+</html>

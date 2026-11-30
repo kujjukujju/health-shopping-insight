@@ -1,0 +1,115 @@
+{
+  "updatedAt": "2026-11-30T04:52:40.119Z",
+  "timezone": "Asia/Seoul",
+  "days": [
+    "2026-11-28",
+    "2026-11-29",
+    "2026-11-30",
+    "2026-12-01",
+    "2026-12-03",
+    "2026-12-04",
+    "2026-12-05",
+    "2026-12-06"
+  ],
+  "hasSales": false,
+  "sources": [
+    {
+      "ch": "gy",
+      "name": "공영쇼핑",
+      "method": "auto",
+      "status": "ok",
+      "lastRun": "2026-11-30T04:52:40.115Z",
+      "lastSuccess": "2026-11-30T04:52:40.115Z",
+      "healthCount": 14,
+      "errors": []
+    },
+    {
+      "ch": "gs",
+      "name": "GS샵",
+      "method": "csv",
+      "status": "none",
+      "healthCount": 0,
+      "lastRun": "2026-11-30T04:52:40.116Z"
+    },
+    {
+      "ch": "cj",
+      "name": "CJ온스타일",
+      "method": "csv",
+      "status": "none",
+      "healthCount": 0,
+      "lastRun": "2026-11-30T04:52:40.116Z"
+    },
+    {
+      "ch": "hd",
+      "name": "현대홈쇼핑",
+      "method": "csv",
+      "status": "none",
+      "healthCount": 0,
+      "lastRun": "2026-11-30T04:52:40.116Z"
+    },
+    {
+      "ch": "lt",
+      "name": "롯데홈쇼핑",
+      "method": "csv",
+      "status": "none",
+      "healthCount": 0,
+      "lastRun": "2026-11-30T04:52:40.116Z"
+    },
+    {
+      "ch": "ns",
+      "name": "NS홈쇼핑",
+      "method": "csv",
+      "status": "none",
+      "healthCount": 0,
+      "lastRun": "2026-11-30T04:52:40.116Z"
+    },
+    {
+      "ch": "hn",
+      "name": "홈앤쇼핑",
+      "method": "csv",
+      "status": "none",
+      "healthCount": 0,
+      "lastRun": "2026-11-30T04:52:40.116Z"
+    },
+    {
+      "ch": "sk",
+      "name": "SK스토아",
+      "method": "csv",
+      "status": "none",
+      "healthCount": 0,
+      "lastRun": "2026-11-30T04:52:40.116Z"
+    },
+    {
+      "ch": "kt",
+      "name": "KT알파쇼핑",
+      "method": "csv",
+      "status": "none",
+      "healthCount": 0,
+      "lastRun": "2026-11-30T04:52:40.116Z"
+    },
+    {
+      "ch": "ss",
+      "name": "신세계라이브쇼핑",
+      "method": "csv",
+      "status": "none",
+      "healthCount": 0,
+      "lastRun": "2026-11-30T04:52:40.116Z"
+    },
+    {
+      "ch": "sn",
+      "name": "쇼핑엔티",
+      "method": "csv",
+      "status": "none",
+      "healthCount": 0,
+      "lastRun": "2026-11-30T04:52:40.116Z"
+    },
+    {
+      "ch": "ws",
+      "name": "W쇼핑",
+      "method": "csv",
+      "status": "none",
+      "healthCount": 0,
+      "lastRun": "2026-11-30T04:52:40.116Z"
+    }
+  ]
+}

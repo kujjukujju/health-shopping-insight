@@ -1,0 +1,10 @@
+{
+  "name": "health-shopping-insight-collector",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "collect": "node src/index.js",
+    "dry-run": "node src/index.js --dry-run"
+  }
+}

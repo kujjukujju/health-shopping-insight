@@ -1,0 +1,54 @@
+name: 편성 데이터 수집
+
+on:
+  schedule:
+    # 3시간마다 (UTC 기준 :17분, 한국시간 0·3·6·9·12·15·18·21시 17분)
+    - cron: '17 */3 * * *'
+  workflow_dispatch: {}        # Actions 탭에서 수동 실행
+  push:
+    branches: [main]
+    paths:
+      - 'imports/**'           # CSV를 올리면 바로 반영
+      - 'collector/**'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: collect
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: 수집 실행
+        id: run
+        run: node collector/src/index.js
+        continue-on-error: true   # 일부 채널이 실패해도 받은 데이터는 저장
+
+      - name: 데이터 커밋
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add data
+          if git diff --cached --quiet; then
+            echo "변경 없음"
+          else
+            git commit -m "data: 편성 데이터 갱신 $(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M')"
+            git pull --rebase origin main
+            git push
+          fi
+
+      - name: 수집 실패 알림
+        if: steps.run.outcome == 'failure'
+        run: |
+          echo "::error::일부 채널 수집에 실패했습니다. data/manifest.json의 sources[].errors를 확인하세요."
+          exit 1
