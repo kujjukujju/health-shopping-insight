@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-01T22:53:17.973Z",
+ "updatedAt": "2026-12-02T02:27:58.871Z",
  "timezone": "Asia/Seoul",
  "days": [
   "2026-11-28",
@@ -19,8 +19,8 @@
    "name": "공영쇼핑",
    "method": "auto",
    "status": "ok",
-   "lastRun": "2026-12-01T22:53:17.973Z",
-   "lastSuccess": "2026-12-01T22:53:17.973Z",
+   "lastRun": "2026-12-02T02:27:58.871Z",
+   "lastSuccess": "2026-12-02T02:27:58.871Z",
    "healthCount": 11,
    "errors": []
   },
@@ -30,7 +30,7 @@
    "method": "import",
    "status": "none",
    "healthCount": 0,
-   "lastRun": "2026-12-01T22:53:17.973Z",
+   "lastRun": "2026-12-02T02:27:58.871Z",
    "lastSuccess": null
   },
   {
@@ -39,7 +39,7 @@
    "method": "import",
    "status": "none",
    "healthCount": 0,
-   "lastRun": "2026-12-01T22:53:17.973Z",
+   "lastRun": "2026-12-02T02:27:58.871Z",
    "lastSuccess": null
   },
   {
@@ -48,7 +48,7 @@
    "method": "import",
    "status": "none",
    "healthCount": 0,
-   "lastRun": "2026-12-01T22:53:17.973Z",
+   "lastRun": "2026-12-02T02:27:58.871Z",
    "lastSuccess": null
   },
   {
@@ -57,7 +57,7 @@
    "method": "import",
    "status": "none",
    "healthCount": 0,
-   "lastRun": "2026-12-01T22:53:17.973Z",
+   "lastRun": "2026-12-02T02:27:58.871Z",
    "lastSuccess": null
   },
   {
@@ -66,7 +66,7 @@
    "method": "import",
    "status": "none",
    "healthCount": 0,
-   "lastRun": "2026-12-01T22:53:17.973Z",
+   "lastRun": "2026-12-02T02:27:58.871Z",
    "lastSuccess": null
   },
   {
@@ -75,7 +75,7 @@
    "method": "import",
    "status": "none",
    "healthCount": 0,
-   "lastRun": "2026-12-01T22:53:17.973Z",
+   "lastRun": "2026-12-02T02:27:58.871Z",
    "lastSuccess": null
   },
   {
@@ -84,7 +84,7 @@
    "method": "import",
    "status": "none",
    "healthCount": 0,
-   "lastRun": "2026-12-01T22:53:17.973Z",
+   "lastRun": "2026-12-02T02:27:58.871Z",
    "lastSuccess": null
   },
   {
@@ -93,7 +93,7 @@
    "method": "import",
    "status": "none",
    "healthCount": 0,
-   "lastRun": "2026-12-01T22:53:17.973Z",
+   "lastRun": "2026-12-02T02:27:58.871Z",
    "lastSuccess": null
   },
   {
@@ -102,7 +102,7 @@
    "method": "import",
    "status": "none",
    "healthCount": 0,
-   "lastRun": "2026-12-01T22:53:17.973Z",
+   "lastRun": "2026-12-02T02:27:58.871Z",
    "lastSuccess": null
   },
   {
@@ -111,7 +111,7 @@
    "method": "import",
    "status": "none",
    "healthCount": 0,
-   "lastRun": "2026-12-01T22:53:17.973Z",
+   "lastRun": "2026-12-02T02:27:58.871Z",
    "lastSuccess": null
   },
   {
@@ -120,7 +120,7 @@
    "method": "import",
    "status": "none",
    "healthCount": 0,
-   "lastRun": "2026-12-01T22:53:17.973Z",
+   "lastRun": "2026-12-02T02:27:58.871Z",
    "lastSuccess": null
   },
   {
@@ -129,7 +129,7 @@
    "method": "import",
    "status": "none",
    "healthCount": 0,
-   "lastRun": "2026-12-01T22:53:17.973Z",
+   "lastRun": "2026-12-02T02:27:58.871Z",
    "lastSuccess": null
   },
   {
@@ -138,7 +138,7 @@
    "method": "import",
    "status": "none",
    "healthCount": 0,
-   "lastRun": "2026-12-01T22:53:17.973Z",
+   "lastRun": "2026-12-02T02:27:58.871Z",
    "lastSuccess": null
   },
   {
@@ -147,7 +147,7 @@
    "method": "import",
    "status": "none",
    "healthCount": 0,
-   "lastRun": "2026-12-01T22:53:17.973Z",
+   "lastRun": "2026-12-02T02:27:58.871Z",
    "lastSuccess": null
   },
   {
@@ -156,7 +156,7 @@
    "method": "import",
    "status": "none",
    "healthCount": 0,
-   "lastRun": "2026-12-01T22:53:17.973Z",
+   "lastRun": "2026-12-02T02:27:58.871Z",
    "lastSuccess": null
   },
   {
@@ -165,7 +165,7 @@
    "method": "import",
    "status": "none",
    "healthCount": 0,
-   "lastRun": "2026-12-01T22:53:17.973Z",
+   "lastRun": "2026-12-02T02:27:58.871Z",
    "lastSuccess": null
   },
   {
@@ -174,7 +174,7 @@
    "method": "import",
    "status": "none",
    "healthCount": 0,
-   "lastRun": "2026-12-01T22:53:17.973Z",
+   "lastRun": "2026-12-02T02:27:58.871Z",
    "lastSuccess": null
   }
  ],
