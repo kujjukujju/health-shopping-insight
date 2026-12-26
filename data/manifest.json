@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-26T18:54:37.566Z",
+ "updatedAt": "2026-12-26T21:44:27.502Z",
  "timezone": "Asia/Seoul",
  "days": [
   "2026-11-28",
@@ -38,11 +38,17 @@
    "ch": "gy",
    "name": "공영쇼핑",
    "method": "auto",
-   "status": "ok",
-   "lastRun": "2026-12-26T18:54:37.566Z",
+   "status": "error",
+   "lastRun": "2026-12-26T21:44:27.502Z",
    "lastSuccess": "2026-12-26T18:54:37.566Z",
-   "healthCount": 17,
-   "errors": []
+   "healthCount": 0,
+   "errors": [
+    "2026-12-25: robots.txt에서 수집이 허용되지 않은 URL: https://www.gongyoungshop.kr/tvshopping/selectScheduleSub.do",
+    "2026-12-26: robots.txt에서 수집이 허용되지 않은 URL: https://www.gongyoungshop.kr/tvshopping/selectScheduleSub.do",
+    "2026-12-27: robots.txt에서 수집이 허용되지 않은 URL: https://www.gongyoungshop.kr/tvshopping/selectScheduleSub.do",
+    "2026-12-28: robots.txt에서 수집이 허용되지 않은 URL: https://www.gongyoungshop.kr/tvshopping/selectScheduleSub.do",
+    "2026-12-29: robots.txt에서 수집이 허용되지 않은 URL: https://www.gongyoungshop.kr/tvshopping/selectScheduleSub.do"
+   ]
   },
   {
    "ch": "gs",
@@ -50,7 +56,7 @@
    "method": "import",
    "status": "none",
    "healthCount": 0,
-   "lastRun": "2026-12-26T18:54:37.566Z",
+   "lastRun": "2026-12-26T21:44:27.502Z",
    "lastSuccess": null
   },
   {
@@ -59,7 +65,7 @@
    "method": "import",
    "status": "none",
    "healthCount": 0,
-   "lastRun": "2026-12-26T18:54:37.566Z",
+   "lastRun": "2026-12-26T21:44:27.502Z",
    "lastSuccess": null
   },
   {
@@ -68,7 +74,7 @@
    "method": "import",
    "status": "none",
    "healthCount": 0,
-   "lastRun": "2026-12-26T18:54:37.566Z",
+   "lastRun": "2026-12-26T21:44:27.502Z",
    "lastSuccess": null
   },
   {
@@ -77,7 +83,7 @@
    "method": "import",
    "status": "none",
    "healthCount": 0,
-   "lastRun": "2026-12-26T18:54:37.566Z",
+   "lastRun": "2026-12-26T21:44:27.502Z",
    "lastSuccess": null
   },
   {
@@ -86,7 +92,7 @@
    "method": "import",
    "status": "none",
    "healthCount": 0,
-   "lastRun": "2026-12-26T18:54:37.566Z",
+   "lastRun": "2026-12-26T21:44:27.502Z",
    "lastSuccess": null
   },
   {
@@ -95,7 +101,7 @@
    "method": "import",
    "status": "none",
    "healthCount": 0,
-   "lastRun": "2026-12-26T18:54:37.566Z",
+   "lastRun": "2026-12-26T21:44:27.502Z",
    "lastSuccess": null
   },
   {
@@ -104,7 +110,7 @@
    "method": "import",
    "status": "none",
    "healthCount": 0,
-   "lastRun": "2026-12-26T18:54:37.566Z",
+   "lastRun": "2026-12-26T21:44:27.502Z",
    "lastSuccess": null
   },
   {
@@ -113,7 +119,7 @@
    "method": "import",
    "status": "none",
    "healthCount": 0,
-   "lastRun": "2026-12-26T18:54:37.566Z",
+   "lastRun": "2026-12-26T21:44:27.502Z",
    "lastSuccess": null
   },
   {
@@ -122,7 +128,7 @@
    "method": "import",
    "status": "none",
    "healthCount": 0,
-   "lastRun": "2026-12-26T18:54:37.566Z",
+   "lastRun": "2026-12-26T21:44:27.502Z",
    "lastSuccess": null
   },
   {
@@ -131,7 +137,7 @@
    "method": "import",
    "status": "none",
    "healthCount": 0,
-   "lastRun": "2026-12-26T18:54:37.566Z",
+   "lastRun": "2026-12-26T21:44:27.502Z",
    "lastSuccess": null
   },
   {
@@ -140,7 +146,7 @@
    "method": "import",
    "status": "none",
    "healthCount": 0,
-   "lastRun": "2026-12-26T18:54:37.566Z",
+   "lastRun": "2026-12-26T21:44:27.502Z",
    "lastSuccess": null
   },
   {
@@ -149,7 +155,7 @@
    "method": "import",
    "status": "none",
    "healthCount": 0,
-   "lastRun": "2026-12-26T18:54:37.566Z",
+   "lastRun": "2026-12-26T21:44:27.502Z",
    "lastSuccess": null
   },
   {
@@ -158,7 +164,7 @@
    "method": "import",
    "status": "none",
    "healthCount": 0,
-   "lastRun": "2026-12-26T18:54:37.566Z",
+   "lastRun": "2026-12-26T21:44:27.502Z",
    "lastSuccess": null
   },
   {
@@ -167,7 +173,7 @@
    "method": "import",
    "status": "none",
    "healthCount": 0,
-   "lastRun": "2026-12-26T18:54:37.566Z",
+   "lastRun": "2026-12-26T21:44:27.502Z",
    "lastSuccess": null
   },
   {
@@ -176,7 +182,7 @@
    "method": "import",
    "status": "none",
    "healthCount": 0,
-   "lastRun": "2026-12-26T18:54:37.566Z",
+   "lastRun": "2026-12-26T21:44:27.502Z",
    "lastSuccess": null
   },
   {
@@ -185,7 +191,7 @@
    "method": "import",
    "status": "none",
    "healthCount": 0,
-   "lastRun": "2026-12-26T18:54:37.566Z",
+   "lastRun": "2026-12-26T21:44:27.502Z",
    "lastSuccess": null
   },
   {
@@ -194,7 +200,7 @@
    "method": "import",
    "status": "none",
    "healthCount": 0,
-   "lastRun": "2026-12-26T18:54:37.566Z",
+   "lastRun": "2026-12-26T21:44:27.502Z",
    "lastSuccess": null
   }
  ],
